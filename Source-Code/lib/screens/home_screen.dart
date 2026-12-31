@@ -10,6 +10,7 @@ import '../providers/app_state_provider.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/featured_game_card.dart';
+import '../widgets/game_detail_sheet.dart';
 import '../widgets/scorely_logo.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -58,183 +59,8 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  void _showGameDetailSheet(GameItem game) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      backgroundColor: colorScheme.surface,
-      builder: (context) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-            child: Column(
-              mainAxisSize: .min,
-              crossAxisAlignment: .start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: game.accentColor,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Icon(
-                        game.icon,
-                        size: 28,
-                        color: AppColors.creamCard,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: .start,
-                        children: [
-                          Text(
-                            game.name,
-                            style: textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            '${game.region} · ${game.category}',
-                            style: textTheme.labelMedium?.copyWith(
-                              color: colorScheme.primary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  game.description,
-                  style: textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _MetaChip(icon: AppIcons.players, label: game.players),
-                    _MetaChip(icon: AppIcons.time, label: game.duration),
-                    _MetaChip(icon: AppIcons.star, label: game.difficulty),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      this.context.read<AppStateProvider>().setSelectedIndex(1);
-                    },
-                    icon: const Icon(AppIcons.scoresSelected),
-                    label: Text('Track ${game.name} Scores'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  void _showExploreGamesSheet() {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      backgroundColor: colorScheme.surface,
-      builder: (sheetContext) {
-        return DraggableScrollableSheet(
-          initialChildSize: 0.72,
-          minChildSize: 0.45,
-          maxChildSize: 0.92,
-          expand: false,
-          builder: (context, scrollController) {
-            return Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                  child: Row(
-                    children: [
-                      Icon(AppIcons.explore, color: colorScheme.primary),
-                      const SizedBox(width: 8),
-                      Text(
-                        'Explore Traditional Games',
-                        style: textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        '${SeedGames.all.length} games',
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colorScheme.secondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Divider(),
-                Expanded(
-                  child: ListView.separated(
-                    controller: scrollController,
-                    padding: const EdgeInsets.all(16),
-                    itemCount: SeedGames.all.length,
-                    separatorBuilder: (context, index) =>
-                        const SizedBox(height: 10),
-                    itemBuilder: (context, index) {
-                      final game = SeedGames.all[index];
-                      return Card(
-                        child: ListTile(
-                          leading: Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: game.accentColor,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Icon(
-                              game.icon,
-                              size: 20,
-                              color: AppColors.creamCard,
-                            ),
-                          ),
-                          title: Text(game.name),
-                          subtitle: Text(
-                            '${game.region} · ${game.players} · ${game.category}',
-                          ),
-                          trailing: Icon(
-                            AppIcons.arrowForward,
-                            size: 18,
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                          onTap: () {
-                            Navigator.of(sheetContext).pop();
-                            _showGameDetailSheet(game);
-                          },
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
+  void _openGamesTab() {
+    context.read<AppStateProvider>().setSelectedIndex(1);
   }
 
   @override
@@ -244,13 +70,13 @@ class _HomeScreenState extends State<HomeScreen> {
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final games = _filteredGames;
-    final isFiltering = _searchQuery.trim().isNotEmpty || _selectedCategory != 'All';
+    final isFiltering =
+        _searchQuery.trim().isNotEmpty || _selectedCategory != 'All';
 
     return Scaffold(
       drawer: AppDrawer(
         selectedIndex: appState.selectedIndex,
         onSelectTab: appState.setSelectedIndex,
-        onExplore: _showExploreGamesSheet,
       ),
       appBar: AppBar(
         leading: Builder(
@@ -410,7 +236,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               TextButton(
-                onPressed: _showExploreGamesSheet,
+                onPressed: _openGamesTab,
                 child: const Text('See all'),
               ),
             ],
@@ -425,7 +251,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: EmptyStateView(
                   icon: AppIcons.search,
                   title: 'No matching games',
-                  message: 'Try another keyword or clear your filters to browse all games.',
+                  message:
+                      'Try another keyword or clear your filters to browse all games.',
                   action: OutlinedButton(
                     onPressed: _resetFilters,
                     child: const Text('Reset Filters'),
@@ -444,7 +271,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   final game = games[index];
                   return FeaturedGameCard(
                     game: game,
-                    onTap: () => _showGameDetailSheet(game),
+                    onTap: () => showGameDetailSheet(context, game),
                   );
                 },
               ),
@@ -475,7 +302,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         size: 18,
                         color: colorScheme.onSurfaceVariant,
                       ),
-                      onTap: () => _showGameDetailSheet(game),
+                      onTap: () => showGameDetailSheet(context, game),
                     ),
                   ),
                 );
@@ -488,7 +315,7 @@ class _HomeScreenState extends State<HomeScreen> {
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
-              onPressed: _showExploreGamesSheet,
+              onPressed: _openGamesTab,
               icon: const Icon(AppIcons.explore),
               label: const Text('Explore Games'),
               style: FilledButton.styleFrom(
@@ -528,22 +355,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _MetaChip extends StatelessWidget {
-  const _MetaChip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Chip(
-      avatar: Icon(icon, size: 16, color: colorScheme.primary),
-      label: Text(label),
     );
   }
 }

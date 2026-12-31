@@ -2,24 +2,9 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../models/game_item.dart';
 
-/// Curated offline catalog of traditional Indian games.
+/// Curated offline catalog of 10 traditional Indian games.
 abstract final class SeedGames {
   static const List<GameItem> all = [
-    GameItem(
-      id: 'pachisi',
-      name: 'Pachisi',
-      region: 'Uttar Pradesh',
-      category: 'Board',
-      players: '2–4 players',
-      duration: '25–40 min',
-      difficulty: 'Easy',
-      tagline: 'The royal cross-board race of cowrie shells',
-      description:
-          'Played on a symmetrical cloth cross-board, Pachisi blends chance and tactical blocking as players race four pieces home using cowrie shell throws.',
-      accentColor: AppColors.orange,
-      icon: AppIcons.boardGame,
-      isFeatured: true,
-    ),
     GameItem(
       id: 'pallanguzhi',
       name: 'Pallanguzhi',
@@ -30,7 +15,7 @@ abstract final class SeedGames {
       difficulty: 'Medium',
       tagline: 'Rhythmic seed-sowing arithmetic & capture',
       description:
-          'A treasured South Indian mancala game played across 14 carved pits with tamarind seeds or cowrie shells, building counting skill and foresight.',
+          'A treasured South Indian mancala game played across 14 carved pits with tamarind seeds or cowrie shells, building counting skill, rhythm, and foresight.',
       accentColor: AppColors.green,
       icon: AppIcons.seedGame,
       isFeatured: true,
@@ -46,7 +31,7 @@ abstract final class SeedGames {
       tagline: 'Strength, agility, and single-breath raids',
       description:
           'A high-energy contact team sport where a raider chants "Kabaddi" while crossing into rival territory to tag defenders and return safely.',
-      accentColor: AppColors.brown,
+      accentColor: AppColors.orange,
       icon: AppIcons.outdoorGame,
       isFeatured: true,
     ),
@@ -61,28 +46,13 @@ abstract final class SeedGames {
       tagline: 'Lightning-fast pursuit and relay teamwork',
       description:
           'Chasers kneel in alternating directions and pass the "Kho" tap swiftly to corner agile runners weaving across the central lane.',
-      accentColor: AppColors.orange,
+      accentColor: AppColors.brown,
       icon: AppIcons.outdoorGame,
       isFeatured: true,
     ),
     GameItem(
-      id: 'aadu_puli_aattam',
-      name: 'Aadu Puli Aattam',
-      region: 'South India',
-      category: 'Strategy',
-      players: '2 players',
-      duration: '15–20 min',
-      difficulty: 'Medium',
-      tagline: 'Asymmetric wits of goats and tigers',
-      description:
-          'Three tigers stalk fifteen goats on a triangular heritage grid. Tigers hunt by jumping; goats cooperate to surround and trap every tiger.',
-      accentColor: AppColors.green,
-      icon: AppIcons.strategyGame,
-      isFeatured: true,
-    ),
-    GameItem(
       id: 'gilli_danda',
-      name: 'Gilli-Danda',
+      name: 'Gilli Danda',
       region: 'Pan-India',
       category: 'Outdoor',
       players: '2+ players',
@@ -91,40 +61,105 @@ abstract final class SeedGames {
       tagline: 'Precision flicking and sky-high strikes',
       description:
           'An ancient street and village classic using a short tapered peg (gilli) and wooden stick (danda) to launch and strike for distance points.',
-      accentColor: AppColors.brown,
-      icon: AppIcons.fieldGame,
-    ),
-    GameItem(
-      id: 'carrom',
-      name: 'Carrom',
-      region: 'Pan-India',
-      category: 'Board',
-      players: '2–4 players',
-      duration: '20 min',
-      difficulty: 'Easy',
-      tagline: 'Crisp flicks, rebounds, and the red queen',
-      description:
-          'A beloved family tabletop game demanding steady aim, angle control, and smooth striker technique to pocket coins and cover the queen.',
       accentColor: AppColors.orange,
-      icon: AppIcons.tabletopGame,
+      icon: AppIcons.fieldGame,
+      isFeatured: true,
     ),
     GameItem(
-      id: 'chaupar',
-      name: 'Chaupar',
-      region: 'North India',
+      id: 'lagori',
+      name: 'Lagori',
+      region: 'Karnataka',
+      category: 'Outdoor',
+      players: '4 vs 4+',
+      duration: '20–30 min',
+      difficulty: 'Easy',
+      tagline: 'Seven stacked stones and rapid team defense',
+      description:
+          'Also known as Pithoo or Seven Stones, one team knocks down a stack of seven flat stones and races to rebuild it while dodging the rival team’s ball.',
+      accentColor: AppColors.green,
+      icon: AppIcons.lagori,
+      isFeatured: true,
+    ),
+    GameItem(
+      id: 'uriyadi',
+      name: 'Uriyadi',
+      region: 'Tamil Nadu',
+      category: 'Skill',
+      players: '1+ players',
+      duration: '10–20 min',
+      difficulty: 'Hard',
+      tagline: 'Blindfolded focus and festive pot-breaking',
+      description:
+          'A celebratory festival challenge where a blindfolded player listens to crowd cues and swings a wooden pole to shatter a suspended clay pot.',
+      accentColor: AppColors.orange,
+      icon: AppIcons.uriyadi,
+    ),
+    GameItem(
+      id: 'paramapadham',
+      name: 'Paramapadham',
+      region: 'Tamil Nadu',
+      category: 'Board',
+      players: '2–6 players',
+      duration: '20–35 min',
+      difficulty: 'Easy',
+      tagline: 'Ancient journey of virtues, ladders, and snakes',
+      description:
+          'The classical ancestor of Snakes and Ladders, blending chance and moral storytelling as players climb ladders of virtue and dodge snakes on their path to liberation.',
+      accentColor: AppColors.brown,
+      icon: AppIcons.paramapadham,
+    ),
+    GameItem(
+      id: 'dayakattai',
+      name: 'Dayakattai',
+      region: 'Tamil Nadu',
       category: 'Board',
       players: '2–4 players',
-      duration: '30–45 min',
+      duration: '25–40 min',
       difficulty: 'Medium',
-      tagline: 'Strategic ancestor of modern race boards',
+      tagline: 'Long brass dice and tactical cross-board races',
       description:
-          'Known for its long wooden dice (pasa) and partnership play, Chaupar rewards calculated risks, safe zones, and daring captures.',
+          'A lively South Indian race game rolled with twin rectangular brass or wooden dice (daya), requiring bold captures and smart safe-zone play.',
+      accentColor: AppColors.orange,
+      icon: AppIcons.dayakattai,
+    ),
+    GameItem(
+      id: 'bambaram',
+      name: 'Bambaram',
+      region: 'Tamil Nadu',
+      category: 'Skill',
+      players: '2+ players',
+      duration: '15–25 min',
+      difficulty: 'Medium',
+      tagline: 'Spinning top mastery, rope launches, and catches',
+      description:
+          'Players wind a thick cord around a pointed wooden top and hurl it to spin smoothly, lift it onto their palm, or knock out rivals’ tops from a drawn circle.',
       accentColor: AppColors.green,
-      icon: AppIcons.boardGame,
+      icon: AppIcons.bambaram,
+    ),
+    GameItem(
+      id: 'silambam',
+      name: 'Silambam',
+      region: 'Tamil Nadu',
+      category: 'Martial Art',
+      players: '2 players',
+      duration: '15–30 min',
+      difficulty: 'Hard',
+      tagline: 'Graceful bamboo-staff footwork and discipline',
+      description:
+          'One of the oldest living weapon-based martial arts of India, pairing fluid spinning bamboo-staff patterns with balanced footwork, stamina, and focus.',
+      accentColor: AppColors.brown,
+      icon: AppIcons.silambam,
     ),
   ];
 
-  static const List<String> categories = ['All', 'Board', 'Strategy', 'Outdoor'];
+  static const List<String> categories = [
+    'All',
+    'Board',
+    'Strategy',
+    'Outdoor',
+    'Skill',
+    'Martial Art',
+  ];
 
   static List<GameItem> get featured =>
       all.where((game) => game.isFeatured).toList(growable: false);

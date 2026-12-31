@@ -5,6 +5,8 @@ abstract final class AppIcons {
   // Navigation
   static const IconData home = Icons.home_outlined;
   static const IconData homeSelected = Icons.home_rounded;
+  static const IconData games = Icons.sports_esports_outlined;
+  static const IconData gamesSelected = Icons.sports_esports_rounded;
   static const IconData scores = Icons.scoreboard_outlined;
   static const IconData scoresSelected = Icons.scoreboard_rounded;
   static const IconData analytics = Icons.insights_outlined;
@@ -46,4 +48,12 @@ abstract final class AppIcons {
   static const IconData fieldGame = Icons.sports_cricket_rounded;
   static const IconData spark = Icons.auto_awesome_rounded;
   static const IconData star = Icons.star_rounded;
+  static const IconData gridView = Icons.grid_view_rounded;
+  static const IconData listView = Icons.view_list_rounded;
+  static const IconData lagori = Icons.layers_rounded;
+  static const IconData uriyadi = Icons.local_fire_department_rounded;
+  static const IconData paramapadham = Icons.stairs_rounded;
+  static const IconData dayakattai = Icons.casino_rounded;
+  static const IconData bambaram = Icons.motion_photos_on_rounded;
+  static const IconData silambam = Icons.sports_martial_arts_rounded;
 }

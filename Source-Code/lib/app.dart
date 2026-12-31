@@ -6,6 +6,7 @@ import 'core/theme/app_icons.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/app_state_provider.dart';
 import 'screens/analytics_screen.dart';
+import 'screens/games_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/scores_screen.dart';
 import 'screens/settings_screen.dart';
@@ -49,6 +50,7 @@ class AppShell extends StatelessWidget {
 
   static const List<Widget> _screens = [
     HomeScreen(),
+    GamesScreen(),
     ScoresScreen(),
     AnalyticsScreen(),
     SettingsScreen(),
@@ -71,6 +73,11 @@ class AppShell extends StatelessWidget {
             icon: Icon(AppIcons.home),
             selectedIcon: Icon(AppIcons.homeSelected),
             label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(AppIcons.games),
+            selectedIcon: Icon(AppIcons.gamesSelected),
+            label: 'Games',
           ),
           NavigationDestination(
             icon: Icon(AppIcons.scores),

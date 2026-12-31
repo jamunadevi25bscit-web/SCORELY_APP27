@@ -11,12 +11,10 @@ class AppDrawer extends StatelessWidget {
     super.key,
     required this.selectedIndex,
     required this.onSelectTab,
-    required this.onExplore,
   });
 
   final int selectedIndex;
   final ValueChanged<int> onSelectTab;
-  final VoidCallback onExplore;
 
   @override
   Widget build(BuildContext context) {
@@ -77,25 +75,22 @@ class AppDrawer extends StatelessWidget {
                   onTap: () => navigateToTab(0),
                 ),
                 _DrawerNavTile(
-                  icon: AppIcons.explore,
+                  icon: AppIcons.gamesSelected,
                   label: 'Explore Games',
-                  selected: false,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    onExplore();
-                  },
-                ),
-                _DrawerNavTile(
-                  icon: AppIcons.scoresSelected,
-                  label: 'Scores',
                   selected: selectedIndex == 1,
                   onTap: () => navigateToTab(1),
                 ),
                 _DrawerNavTile(
-                  icon: AppIcons.analyticsSelected,
-                  label: 'Analytics',
+                  icon: AppIcons.scoresSelected,
+                  label: 'Scores',
                   selected: selectedIndex == 2,
                   onTap: () => navigateToTab(2),
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.analyticsSelected,
+                  label: 'Analytics',
+                  selected: selectedIndex == 3,
+                  onTap: () => navigateToTab(3),
                 ),
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
@@ -104,8 +99,8 @@ class AppDrawer extends StatelessWidget {
                 _DrawerNavTile(
                   icon: AppIcons.settingsSelected,
                   label: 'Settings',
-                  selected: selectedIndex == 3,
-                  onTap: () => navigateToTab(3),
+                  selected: selectedIndex == 4,
+                  onTap: () => navigateToTab(4),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.info,
@@ -118,8 +113,8 @@ class AppDrawer extends StatelessWidget {
                       applicationName: AppConstants.appName,
                       applicationVersion: AppConstants.appVersion,
                       applicationIcon: const ScorelyLogo(size: 48),
-                      children: [
-                        const Text(
+                      children: const [
+                        Text(
                           '${AppConstants.appTagline}\n\nCelebrate, explore, and keep score for traditional Indian games.',
                         ),
                       ],
@@ -166,7 +161,8 @@ class _DrawerNavTile extends StatelessWidget {
       child: ListTile(
         leading: Icon(
           icon,
-          color: selected ? colorScheme.onPrimaryContainer : colorScheme.tertiary,
+          color:
+              selected ? colorScheme.onPrimaryContainer : colorScheme.tertiary,
         ),
         title: Text(
           label,

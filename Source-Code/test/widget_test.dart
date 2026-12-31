@@ -7,6 +7,7 @@ import 'package:scorely/app.dart';
 import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
+import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/services/preferences_service.dart';
 import 'package:scorely/widgets/scorely_logo.dart';
 
@@ -31,6 +32,22 @@ void main() {
     expect(AppTheme.dark.useMaterial3, isTrue);
   });
 
+  test('SeedGames contains the 10 required traditional Indian games', () {
+    final names = SeedGames.all.map((g) => g.name).toList();
+    expect(names, [
+      'Pallanguzhi',
+      'Kabaddi',
+      'Kho-Kho',
+      'Gilli Danda',
+      'Lagori',
+      'Uriyadi',
+      'Paramapadham',
+      'Dayakattai',
+      'Bambaram',
+      'Silambam',
+    ]);
+  });
+
   testWidgets('SplashScreen displays logo, name, tagline and navigates to shell',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
@@ -52,7 +69,7 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
-  testWidgets('HomeScreen supports search, Explore sheet, drawer, and tabs',
+  testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
@@ -65,48 +82,42 @@ void main() {
       ),
     );
 
-    // Welcome banner, logo, featured games
+    // Home welcome banner, logo, featured games
     expect(find.text('Namaste, Player!'), findsOneWidget);
     expect(find.byType(ScorelyLogo), findsWidgets);
     expect(find.text('Featured Games'), findsOneWidget);
-    expect(find.text('Pachisi'), findsOneWidget);
+    expect(find.text('Pallanguzhi'), findsOneWidget);
 
-    // Search filters games
-    await tester.enterText(find.byType(TextField), 'Pallanguzhi');
+    // Search filters games on Home
+    await tester.enterText(find.byType(TextField).first, 'Silambam');
     await tester.pumpAndSettle();
     expect(find.text('Matching Games (1)'), findsOneWidget);
-    expect(find.text('Pallanguzhi'), findsWidgets);
 
-    // Clear search
     await tester.tap(find.byTooltip('Clear search'));
     await tester.pumpAndSettle();
     expect(find.text('Featured Games'), findsOneWidget);
 
-    // Scroll to Explore Games CTA button and verify it opens the catalog sheet
-    final exploreButton = find.widgetWithText(FilledButton, 'Explore Games');
-    await tester.scrollUntilVisible(
-      exploreButton,
-      150,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(exploreButton, findsOneWidget);
-
-    // Navigation drawer opens and shows menu items
+    // Open drawer and navigate to GamesScreen
     await tester.tap(find.byTooltip('Navigation menu'));
     await tester.pumpAndSettle();
-    expect(find.byType(Drawer), findsOneWidget);
     final drawerExplore = find.descendant(
       of: find.byType(Drawer),
       matching: find.text('Explore Games'),
     );
-    expect(drawerExplore, findsOneWidget);
     await tester.tap(drawerExplore);
     await tester.pumpAndSettle();
-    expect(find.text('Explore Traditional Games'), findsOneWidget);
 
-    // Dismiss bottom sheet by tapping barrier
-    await tester.tapAt(const Offset(20, 20));
+    // GamesScreen displays all 10 games header & toggles to list view
+    expect(find.text('Traditional Games'), findsOneWidget);
+    expect(find.text('10'), findsOneWidget);
+    await tester.tap(find.byTooltip('Switch to list view'));
     await tester.pumpAndSettle();
+    expect(find.byTooltip('Switch to grid view'), findsOneWidget);
+
+    // Filter GamesScreen by Martial Art -> Silambam
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Martial Art').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Silambam'), findsWidgets);
 
     // Bottom navigation switches tabs & persists dark mode
     await tester.tap(find.text('Scores'));
