@@ -10,12 +10,14 @@ import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/core/utils/game_search.dart';
 import 'package:scorely/data/quiz_data.dart';
 import 'package:scorely/data/seed_games.dart';
+import 'package:scorely/models/quiz_result.dart';
 import 'package:scorely/screens/facts_screen.dart';
 import 'package:scorely/screens/favourites_screen.dart';
 import 'package:scorely/screens/game_details_screen.dart';
 import 'package:scorely/screens/game_search_screen.dart';
 import 'package:scorely/screens/heritage_screen.dart';
 import 'package:scorely/screens/how_to_play_screen.dart';
+import 'package:scorely/screens/quiz_result_screen.dart';
 import 'package:scorely/screens/quiz_screen.dart';
 import 'package:scorely/screens/rules_screen.dart';
 import 'package:scorely/screens/score_calculator_screen.dart';
@@ -606,7 +608,48 @@ void main() {
     }
   });
 
-  testWidgets('QuizScreen answers questions, shows feedback, and completes quiz',
+  test('QuizResult calculates marks, grade, and status automatically', () {
+    final questions = QuizData.questions;
+
+    // All 10 correct -> 100 / 100, A+, Excellent
+    final perfectAnswers = {
+      for (var i = 0; i < questions.length; i++) i: questions[i].correctIndex,
+    };
+    final perfect = QuizResult.calculate(
+      questions: questions,
+      answers: perfectAnswers,
+    );
+    expect(perfect.correctCount, 10);
+    expect(perfect.wrongCount, 0);
+    expect(perfect.earnedMarks, 100);
+    expect(perfect.totalMarks, 100);
+    expect(perfect.percentage, 100.0);
+    expect(perfect.grade, 'A+');
+    expect(perfect.status, 'Excellent');
+    expect(perfect.isPassed, isTrue);
+
+    // 3 correct, 7 wrong -> 30 / 100, D, Try Again
+    final lowAnswers = {
+      for (var i = 0; i < questions.length; i++)
+        i: i < 3
+            ? questions[i].correctIndex
+            : (questions[i].correctIndex + 1) % 4,
+    };
+    final low = QuizResult.calculate(
+      questions: questions,
+      answers: lowAnswers,
+    );
+    expect(low.correctCount, 3);
+    expect(low.wrongCount, 7);
+    expect(low.earnedMarks, 30);
+    expect(low.totalMarks, 100);
+    expect(low.percentage, 30.0);
+    expect(low.grade, 'D');
+    expect(low.status, 'Try Again');
+    expect(low.isPassed, isFalse);
+  });
+
+  testWidgets('QuizScreen navigates to QuizResultScreen with marks and restart',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
@@ -635,16 +678,21 @@ void main() {
     expect(find.text('Question 1 of 10'), findsOneWidget);
     expect(find.text('Score: 0'), findsOneWidget);
 
-    // Answer all 10 questions correctly
+    // Answer Q1 wrong, Q2-Q10 correct -> 9/10, 90/100 Marks
     for (var i = 0; i < QuizData.questions.length; i++) {
       final q = QuizData.questions[i];
-      final correctOption = find.text(q.options[q.correctIndex]);
-      await tester.ensureVisible(correctOption);
+      final pickIndex = i == 0 ? (q.correctIndex + 1) % 4 : q.correctIndex;
+      final option = find.text(q.options[pickIndex]);
+      await tester.ensureVisible(option);
       await tester.pumpAndSettle();
-      await tester.tap(correctOption);
+      await tester.tap(option);
       await tester.pumpAndSettle();
 
-      expect(find.text('Correct!'), findsOneWidget);
+      if (i == 0) {
+        expect(find.text('Not quite — learn more:'), findsOneWidget);
+      } else {
+        expect(find.text('Correct!'), findsOneWidget);
+      }
       final isLast = i + 1 == QuizData.questions.length;
       final buttonText = isLast ? 'See Results' : 'Next Question';
       final nextButton = find.widgetWithText(FilledButton, buttonText);
@@ -659,13 +707,26 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    expect(find.text('Heritage Master!'), findsOneWidget);
-    expect(find.text('10 / 10'), findsOneWidget);
-    expect(find.text('Answer Review'), findsOneWidget);
+    expect(find.byType(QuizResultScreen), findsOneWidget);
+    expect(find.text('Outstanding Knowledge!'), findsOneWidget);
+    expect(find.text('90 / 100 Marks (90%)'), findsOneWidget);
+    expect(find.text('Correct Answers'), findsOneWidget);
+    expect(find.text('9 / 10'), findsOneWidget);
+    expect(find.text('Total Marks'), findsOneWidget);
+    expect(find.text('90 / 100'), findsOneWidget);
 
     // Restart quiz
-    await tester.tap(find.widgetWithText(FilledButton, 'Play Again'));
+    final restartButton = find.widgetWithText(FilledButton, 'Restart Quiz');
+    await tester.scrollUntilVisible(
+      restartButton,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(restartButton);
     await tester.pumpAndSettle();
+    await tester.tap(restartButton);
+    await tester.pumpAndSettle();
+    expect(find.byType(QuizScreen), findsOneWidget);
     expect(find.text('Question 1 of 10'), findsOneWidget);
     expect(find.text('Score: 0'), findsOneWidget);
   });
