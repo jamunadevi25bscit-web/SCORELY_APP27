@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_typography.dart';
+import 'scorely_transitions.dart';
 
 abstract final class AppTheme {
   static const ColorScheme _lightColorScheme = ColorScheme(
@@ -118,9 +119,18 @@ abstract final class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(18)),
+          borderRadius: const BorderRadius.all(Radius.circular(20)),
           side: BorderSide(color: colorScheme.outlineVariant),
         ),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: ScorelyPageTransitionsBuilder(),
+          TargetPlatform.iOS: ScorelyPageTransitionsBuilder(),
+          TargetPlatform.windows: ScorelyPageTransitionsBuilder(),
+          TargetPlatform.macOS: ScorelyPageTransitionsBuilder(),
+          TargetPlatform.linux: ScorelyPageTransitionsBuilder(),
+        },
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: colorScheme.surfaceContainer,

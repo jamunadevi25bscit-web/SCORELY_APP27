@@ -11,6 +11,7 @@ import '../providers/app_state_provider.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/category_filter_bar.dart';
 import '../widgets/empty_state_view.dart';
+import '../widgets/fade_slide_in.dart';
 import '../widgets/featured_game_card.dart';
 import '../widgets/scorely_logo.dart';
 import 'facts_screen.dart';
@@ -122,7 +123,10 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           // Welcome Banner
-          Container(
+          FadeSlideIn(
+            duration: const Duration(milliseconds: 380),
+            offsetY: 14,
+            child: Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -185,6 +189,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const ScorelyLogo(size: 68),
               ],
             ),
+          ),
           ),
           const SizedBox(height: 16),
 

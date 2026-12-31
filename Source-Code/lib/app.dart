@@ -12,6 +12,7 @@ import 'screens/profile_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/preferences_service.dart';
+import 'widgets/fade_indexed_stack.dart';
 
 class ScorelyApp extends StatelessWidget {
   const ScorelyApp({
@@ -61,7 +62,7 @@ class AppShell extends StatelessWidget {
     final appState = context.watch<AppStateProvider>();
 
     return Scaffold(
-      body: IndexedStack(
+      body: FadeIndexedStack(
         index: appState.selectedIndex,
         children: _screens,
       ),

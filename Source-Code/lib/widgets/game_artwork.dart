@@ -29,6 +29,10 @@ class GameArtwork extends StatelessWidget {
             width: double.infinity,
             height: double.infinity,
             semanticLabel: '${game.name} illustration',
+            errorBuilder: (context, error, stackTrace) => CustomPaint(
+              painter: _GameVectorPainter(gameId: game.id),
+              child: const SizedBox.expand(),
+            ),
           )
         : CustomPaint(
             painter: _GameVectorPainter(gameId: game.id),

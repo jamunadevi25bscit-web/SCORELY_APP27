@@ -30,10 +30,21 @@ class GameCard extends StatelessWidget {
     final appState = context.watch<AppStateProvider>();
     final isFav = appState.isFavourite(game.id);
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      elevation: 0,
-      child: InkWell(
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.brownDark.withValues(alpha: 0.06),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        elevation: 0,
+        child: InkWell(
         onTap: onExplore,
         child: Column(
           crossAxisAlignment: .start,
@@ -95,12 +106,25 @@ class GameCard extends StatelessWidget {
                             color: AppColors.creamCard.withValues(alpha: 0.92),
                             borderRadius: BorderRadius.circular(99),
                           ),
-                          child: Text(
-                            game.environment.label,
-                            style: textTheme.labelSmall?.copyWith(
-                              color: AppColors.brownDark,
-                              fontWeight: FontWeight.w700,
-                            ),
+                          child: Row(
+                            mainAxisSize: .min,
+                            children: [
+                              Icon(
+                                game.environment == PlayEnvironment.indoor
+                                    ? AppIcons.indoor
+                                    : AppIcons.outdoor,
+                                size: 12,
+                                color: AppColors.brownDark,
+                              ),
+                              const SizedBox(width: 3),
+                              Text(
+                                game.environment.label,
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: AppColors.brownDark,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -122,12 +146,24 @@ class GameCard extends StatelessWidget {
                         onTap: () => appState.toggleFavourite(game.id),
                         child: Padding(
                           padding: const EdgeInsets.all(7),
-                          child: Icon(
-                            isFav ? AppIcons.heart : AppIcons.heartOutline,
-                            size: 18,
-                            color: isFav
-                                ? AppColors.orange
-                                : AppColors.brownDark,
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 220),
+                            transitionBuilder: (child, animation) =>
+                                ScaleTransition(
+                              scale: CurvedAnimation(
+                                parent: animation,
+                                curve: Curves.easeOutBack,
+                              ),
+                              child: child,
+                            ),
+                            child: Icon(
+                              isFav ? AppIcons.heart : AppIcons.heartOutline,
+                              key: ValueKey<bool>(isFav),
+                              size: 18,
+                              color: isFav
+                                  ? AppColors.orange
+                                  : AppColors.brownDark,
+                            ),
                           ),
                         ),
                       ),
@@ -288,6 +324,7 @@ class GameCard extends StatelessWidget {
               ),
           ],
         ),
+      ),
       ),
     );
   }
