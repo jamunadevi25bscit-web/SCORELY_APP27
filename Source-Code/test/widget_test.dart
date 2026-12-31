@@ -9,6 +9,7 @@ import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/screens/game_details_screen.dart';
+import 'package:scorely/screens/heritage_screen.dart';
 import 'package:scorely/screens/how_to_play_screen.dart';
 import 'package:scorely/screens/rules_screen.dart';
 import 'package:scorely/screens/score_calculator_screen.dart';
@@ -278,6 +279,58 @@ void main() {
     await tester.tap(saveButton);
     await tester.pumpAndSettle();
     expect(find.text('Saved Results (1)'), findsOneWidget);
+  });
+
+  testWidgets('HeritageScreen displays timeline, pillars, and regional legacy',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    await tester.tap(find.byTooltip('Navigation menu'));
+    await tester.pumpAndSettle();
+    final drawerScrollable = find.descendant(
+      of: find.byType(Drawer),
+      matching: find.byType(Scrollable),
+    );
+    final heritageItem = find.descendant(
+      of: find.byType(Drawer),
+      matching: find.text('Cultural Heritage'),
+    );
+    await tester.scrollUntilVisible(
+      heritageItem,
+      120,
+      scrollable: drawerScrollable,
+    );
+    await tester.ensureVisible(heritageItem);
+    await tester.pumpAndSettle();
+    await tester.tap(heritageItem);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HeritageScreen), findsOneWidget);
+    expect(find.text('4,000+ Years of Living Play'), findsOneWidget);
+    expect(find.text('Historical Journey'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Why They Matter'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Why They Matter'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Preserve the Tradition'),
+      350,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Preserve the Tradition'), findsOneWidget);
   });
 
   testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',

@@ -71,4 +71,10 @@ abstract final class AppIcons {
   static const IconData calculate = Icons.calculate_rounded;
   static const IconData winning = Icons.emoji_events_rounded;
   static const IconData scoringMethod = Icons.assessment_rounded;
+  static const IconData heritage = Icons.account_balance_rounded;
+  static const IconData eco = Icons.eco_rounded;
+  static const IconData psychology = Icons.psychology_rounded;
+  static const IconData festival = Icons.celebration_rounded;
+  static const IconData fitness = Icons.fitness_center_rounded;
+  static const IconData heart = Icons.favorite_rounded;
 }
