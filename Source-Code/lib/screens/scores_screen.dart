@@ -3,10 +3,12 @@ import 'package:provider/provider.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
+import '../data/score_calculator_presets.dart';
 import '../data/seed_games.dart';
 import '../models/game_item.dart';
 import '../providers/app_state_provider.dart';
 import '../widgets/empty_state_view.dart';
+import 'score_calculator_screen.dart';
 
 /// Displays scoring methods, point calculations, worked examples, and
 /// winning conditions for all 10 traditional Indian games.
@@ -105,6 +107,20 @@ class _ScoresScreenState extends State<ScoresScreen> {
         games.isNotEmpty && games.every((g) => _expandedGameIds.contains(g.id));
 
     return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'score_calc_fab',
+        onPressed: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => ScoreCalculatorScreen(
+                initialGameId: _lastFocusedId,
+              ),
+            ),
+          );
+        },
+        icon: const Icon(AppIcons.calculate),
+        label: const Text('Calculator'),
+      ),
       appBar: AppBar(
         title: Row(
           children: [
@@ -206,10 +222,13 @@ class _ScoresScreenState extends State<ScoresScreen> {
                       }
                       final game = games[index - 1];
                       final isExpanded = _expandedGameIds.contains(game.id);
+                      final hasCalculator = ScoreCalculatorPresets.all
+                          .any((preset) => preset.gameId == game.id);
                       return _GameScoringCard(
                         game: game,
                         index: SeedGames.all.indexOf(game) + 1,
                         isExpanded: isExpanded,
+                        hasCalculator: hasCalculator,
                         onToggle: () => _toggleExpanded(game.id),
                       );
                     },
@@ -288,12 +307,14 @@ class _GameScoringCard extends StatelessWidget {
     required this.game,
     required this.index,
     required this.isExpanded,
+    required this.hasCalculator,
     required this.onToggle,
   });
 
   final GameItem game;
   final int index;
   final bool isExpanded;
+  final bool hasCalculator;
   final VoidCallback onToggle;
 
   @override
@@ -534,6 +555,25 @@ class _GameScoringCard extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (hasCalculator) ...[
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => ScoreCalculatorScreen(
+                                initialGameId: game.id,
+                              ),
+                            ),
+                          );
+                        },
+                        icon: const Icon(AppIcons.calculate, size: 18),
+                        label: Text('Open ${game.name} Calculator'),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

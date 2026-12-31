@@ -11,6 +11,7 @@ import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/screens/game_details_screen.dart';
 import 'package:scorely/screens/how_to_play_screen.dart';
 import 'package:scorely/screens/rules_screen.dart';
+import 'package:scorely/screens/score_calculator_screen.dart';
 import 'package:scorely/services/preferences_service.dart';
 import 'package:scorely/widgets/game_card.dart';
 import 'package:scorely/widgets/scorely_logo.dart';
@@ -217,6 +218,66 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('1'), findsOneWidget);
+  });
+
+  testWidgets('ScoreCalculatorScreen calculates points, undoes, and saves results',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    // Open Score Calculator from drawer
+    await tester.tap(find.byTooltip('Navigation menu'));
+    await tester.pumpAndSettle();
+    final calcItem = find.descendant(
+      of: find.byType(Drawer),
+      matching: find.text('Score Calculator'),
+    );
+    await tester.ensureVisible(calcItem);
+    await tester.pumpAndSettle();
+    await tester.tap(calcItem);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ScoreCalculatorScreen), findsOneWidget);
+    expect(find.text('KABADDI'), findsOneWidget);
+
+    // Add Super Tackle (+2) and Touch (+1) to Team A -> 3
+    final sideACard = find.byKey(const ValueKey('side_a_controls'));
+    await tester.ensureVisible(sideACard);
+    await tester.tap(
+      find.descendant(of: sideACard, matching: find.text('Super Tackle')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(of: sideACard, matching: find.text('Touch')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Team A leads by +3 pts'), findsOneWidget);
+
+    // Undo last action (+1) -> Team A leads by +2 pts
+    await tester.tap(find.byTooltip('Undo last score'));
+    await tester.pumpAndSettle();
+    expect(find.text('Team A leads by +2 pts'), findsOneWidget);
+
+    // Save result
+    final saveButton = find.widgetWithText(FilledButton, 'Save Result');
+    await tester.scrollUntilVisible(
+      saveButton,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(saveButton);
+    await tester.pumpAndSettle();
+    await tester.tap(saveButton);
+    await tester.pumpAndSettle();
+    expect(find.text('Saved Results (1)'), findsOneWidget);
   });
 
   testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',

@@ -4,6 +4,7 @@ import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../screens/rules_screen.dart';
+import '../screens/score_calculator_screen.dart';
 import 'scorely_logo.dart';
 
 /// Slide-out navigation menu synchronized with the bottom NavigationBar.
@@ -67,7 +68,7 @@ class AppDrawer extends StatelessWidget {
           ),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               children: [
                 _DrawerNavTile(
                   icon: AppIcons.homeSelected,
@@ -99,6 +100,19 @@ class AppDrawer extends StatelessWidget {
                   label: 'Scores',
                   selected: selectedIndex == 2,
                   onTap: () => navigateToTab(2),
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.calculate,
+                  label: 'Score Calculator',
+                  selected: false,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ScoreCalculatorScreen(),
+                      ),
+                    );
+                  },
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.analyticsSelected,
@@ -171,8 +185,9 @@ class _DrawerNavTile extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
+      padding: const EdgeInsets.symmetric(vertical: 1),
       child: ListTile(
+        dense: true,
         leading: Icon(
           icon,
           color:
