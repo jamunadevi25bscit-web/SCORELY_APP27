@@ -324,10 +324,12 @@ class GameDetailsScreen extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: () {
                       Navigator.of(context).popUntil((route) => route.isFirst);
-                      context.read<AppStateProvider>().setSelectedIndex(2);
+                      context
+                          .read<AppStateProvider>()
+                          .openScoringForGame(game.id);
                     },
                     icon: const Icon(AppIcons.scoresSelected),
-                    label: Text('Track ${game.name} Scores'),
+                    label: Text('${game.name} Scoring Guide'),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),

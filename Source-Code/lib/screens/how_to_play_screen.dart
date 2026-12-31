@@ -292,10 +292,12 @@ class _HowToPlayScreenState extends State<HowToPlayScreen> {
             child: FilledButton.icon(
               onPressed: () {
                 Navigator.of(context).popUntil((route) => route.isFirst);
-                context.read<AppStateProvider>().setSelectedIndex(2);
+                context
+                    .read<AppStateProvider>()
+                    .openScoringForGame(_activeGame.id);
               },
               icon: const Icon(AppIcons.scoresSelected),
-              label: Text('Start Scoring ${_activeGame.name}'),
+              label: Text('View ${_activeGame.name} Scoring'),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),

@@ -61,6 +61,10 @@ void main() {
       expect(game.winningTip.trim(), isNotEmpty);
       expect(game.rules.length, greaterThanOrEqualTo(5));
       expect(game.foulsAndPenalties.length, greaterThanOrEqualTo(3));
+      expect(game.scoring.methodTitle.trim(), isNotEmpty);
+      expect(game.scoring.pointBreakdown.length, greaterThanOrEqualTo(3));
+      expect(game.scoring.exampleCalculation.trim(), isNotEmpty);
+      expect(game.scoring.winningCondition.trim(), isNotEmpty);
     }
   });
 
@@ -270,7 +274,10 @@ void main() {
     // Bottom navigation switches tabs & persists dark mode
     await tester.tap(find.text('Scores'));
     await tester.pumpAndSettle();
-    expect(find.text('No scores yet'), findsOneWidget);
+    expect(find.text('Scoring Guide'), findsOneWidget);
+    expect(find.text('Points & Victory Guide'), findsOneWidget);
+    expect(find.text('Scoring Method'), findsOneWidget);
+    expect(find.text('Winning Condition'), findsOneWidget);
 
     await tester.tap(find.text('Analytics'));
     await tester.pumpAndSettle();

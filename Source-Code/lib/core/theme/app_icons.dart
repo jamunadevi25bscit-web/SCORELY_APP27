@@ -68,4 +68,7 @@ abstract final class AppIcons {
   static const IconData warning = Icons.error_outline_rounded;
   static const IconData expandAll = Icons.unfold_more_rounded;
   static const IconData collapseAll = Icons.unfold_less_rounded;
+  static const IconData calculate = Icons.calculate_rounded;
+  static const IconData winning = Icons.emoji_events_rounded;
+  static const IconData scoringMethod = Icons.assessment_rounded;
 }

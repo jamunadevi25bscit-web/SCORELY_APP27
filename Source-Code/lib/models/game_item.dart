@@ -1,5 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Structured explanation of how points are earned and matches are won.
+class ScoringGuide {
+  const ScoringGuide({
+    required this.methodTitle,
+    required this.summary,
+    required this.pointBreakdown,
+    required this.exampleCalculation,
+    required this.winningCondition,
+  });
+
+  final String methodTitle;
+  final String summary;
+  final List<String> pointBreakdown;
+  final String exampleCalculation;
+  final String winningCondition;
+}
+
 /// Immutable representation of a traditional Indian game in SCORELY.
 class GameItem {
   const GameItem({
@@ -19,6 +36,7 @@ class GameItem {
     required this.winningTip,
     required this.rules,
     required this.foulsAndPenalties,
+    required this.scoring,
     required this.accentColor,
     required this.icon,
     this.imageAsset,
@@ -41,6 +59,7 @@ class GameItem {
   final String winningTip;
   final List<String> rules;
   final List<String> foulsAndPenalties;
+  final ScoringGuide scoring;
   final Color accentColor;
   final IconData icon;
   final String? imageAsset;

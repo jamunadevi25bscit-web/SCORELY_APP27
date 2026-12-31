@@ -46,6 +46,20 @@ abstract final class SeedGames {
         'Starting a turn from the opponent’s row is not permitted.',
         'Handling or rearranging seeds inside your storehouse to hide the count is disallowed.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Seed Capture Count',
+        summary:
+            'Players score directly by counting every seed or cowrie shell captured into their storehouse across rounds.',
+        pointBreakdown: [
+          'Regular capture: 1 point per seed collected from the pit after your final empty-pit drop.',
+          'Pasu (4-seed bonus): Some traditional rules award 4 seeds immediately whenever a pit reaches exactly 4 seeds.',
+          'Round refill: Refill pits with 5 seeds from your storehouse; unused excess seeds stay as banked points.',
+        ],
+        exampleCalculation:
+            'Round 1: 38 seeds captured + Round 2: 42 seeds captured → 80 total seeds (opponent holds 60). Margin: +20 seeds.',
+        winningCondition:
+            'The player who holds the most seeds after the final agreed round — or controls all active pits so the opponent cannot refill a single pit — wins.',
+      ),
       accentColor: AppColors.green,
       icon: AppIcons.seedGame,
       imageAsset: 'assets/images/games/pallanguzhi.png',
@@ -93,6 +107,22 @@ abstract final class SeedGames {
         'Stepping outside court boundaries without a struggle eliminates the player immediately.',
         'Pulling hair, biting, striking, or dangerous neck/clothes grabs result in a foul point and warning.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Raid, Tackle & All-Out Points',
+        summary:
+            'Teams accumulate points throughout two 20-minute halves through successful raids, tackles, bonus touches, and all-outs.',
+        pointBreakdown: [
+          'Touch point: 1 point per defender cleanly tagged during a single raid.',
+          'Bonus point: 1 point for crossing the bonus line with 6 or 7 defenders on court.',
+          'Tackle point: 1 point to defense for pinning a raider before they return.',
+          'Super Tackle: 2 points if 3 or fewer defenders tackle the raider.',
+          'All-Out (Lona): 2 extra bonus points when the entire opposing team is eliminated.',
+        ],
+        exampleCalculation:
+            '3 defenders tagged (3 pts) + Bonus line crossed (1 pt) + triggers All-Out (2 pts) = 6 points in one raid.',
+        winningCondition:
+            'The team with the highest cumulative score at the end of both halves wins. Knockouts add extra time if scores are tied.',
+      ),
       accentColor: AppColors.orange,
       icon: AppIcons.outdoorGame,
       imageAsset: 'assets/images/games/kabaddi.png',
@@ -140,6 +170,20 @@ abstract final class SeedGames {
         'A seated chaser standing up before receiving the tap forfeits that turn.',
         'Pushing, blocking, or holding a runner instead of using a clean open-hand tag is strictly prohibited.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Tag-Out Innings Total',
+        summary:
+            'Every runner tagged out by the chasing team earns 1 point during their timed 9-minute turn.',
+        pointBreakdown: [
+          'Clean open-hand tag: 1 point per runner dismissed.',
+          'Boundary / foul out: 1 point awarded if a runner steps out of bounds to evade.',
+          'No-point limit: Running team earns points only when they swap roles to become chasers.',
+        ],
+        exampleCalculation:
+            'Inning 1: Team A tags 7 runners (7 pts). Inning 2: Team B tags 9 runners (9 pts). Total: Team B leads by +2.',
+        winningCondition:
+            'After both teams complete their chasing and running innings (2 turns each in standard matches), the team with the higher combined tag score wins.',
+      ),
       accentColor: AppColors.brown,
       icon: AppIcons.outdoorGame,
       isFeatured: true,
@@ -186,6 +230,20 @@ abstract final class SeedGames {
         'Re-hitting or kicking the gilli after it touches the ground cancels the strike.',
         'Intentionally obstructing a fielder from making a clean catch results in immediate dismissal.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Distance-in-Dandas Measurement',
+        summary:
+            'Points equal how many lengths of the wooden danda stick fit between the launch circle and where the gilli lands.',
+        pointBreakdown: [
+          'Single-strike hit: 1 point per danda length (often rounded to whole lengths).',
+          'Double-tap air strike: Some village variations double points (2× distance) if the striker juggles the gilli twice before hitting.',
+          'Direct catch by fielder: 0 points and immediate end of turn.',
+        ],
+        exampleCalculation:
+            'Gilli lands 14 danda lengths away (14 pts) + Next turn lands 9 lengths (9 pts) = 23 total points.',
+        winningCondition:
+            'After the agreed number of rounds, the player or team reaching the target score first (e.g., 50 or 100 pts) — or holding the highest total — wins.',
+      ),
       accentColor: AppColors.orange,
       icon: AppIcons.fieldGame,
       isFeatured: true,
@@ -232,6 +290,20 @@ abstract final class SeedGames {
         'Standing inside the stone circle to shield the stack physically is disallowed.',
         'Defenders kicking the stones away to delay rebuilding concede a warning or automatic round point.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Round-Win & Stone Stack Points',
+        summary:
+            'Teams score by successfully rebuilding all 7 stones or eliminating every opposing Seeker before the stack stands.',
+        pointBreakdown: [
+          'Full Lagori rebuild: 1 round point (or 7 stone points in extended formats) for shouting "Lagori!" after stacking all 7 stones.',
+          'All-out defense: 1 round point to Defenders if every Seeker is tagged out below the waist.',
+          'Bonus option: Some groups award 1 point per stone stacked if time runs out.',
+        ],
+        exampleCalculation:
+            'Best-of-5 match: Seekers rebuild 3 rounds (3 pts) while Defenders stop 2 rounds (2 pts) → Seekers win 3–2.',
+        winningCondition:
+            'The first team to win the agreed target number of rounds (commonly 3 of 5 or 5 total points) wins the match.',
+      ),
       accentColor: AppColors.green,
       icon: AppIcons.lagori,
       imageAsset: 'assets/images/games/lagori.png',
@@ -280,6 +352,21 @@ abstract final class SeedGames {
         'Swinging wildly outside the marked safety circle stops the attempt immediately.',
         'Spectators must remain behind the boundary rope at all times to prevent accidental injury.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Strike Accuracy & Attempt Bonus',
+        summary:
+            'Festival rounds score based on cleanly cracking the pot and how few swings it took.',
+        pointBreakdown: [
+          'Direct shatter (1st swing): 10 points (bullseye mastery bonus).',
+          'Pot broken (2nd swing): 7 points.',
+          'Pot broken (3rd swing): 5 points.',
+          'Partial crack / clear graze: 2 points (if tournament uses partial scoring).',
+        ],
+        exampleCalculation:
+            'Player breaks the pot on swing #2 → earns 7 points; if another breaks on swing #1 → earns 10 points.',
+        winningCondition:
+            'In knock-out festival play, the first player to shatter the pot wins immediately. In scored tournaments, highest accuracy score (or fewest swings) wins.',
+      ),
       accentColor: AppColors.orange,
       icon: AppIcons.uriyadi,
     ),
@@ -324,6 +411,21 @@ abstract final class SeedGames {
         'Refusing to descend after landing on a snake head is not permitted.',
         'Re-rolling dice without agreement from all players voids the roll.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Square Progress & Ladder Climb',
+        summary:
+            'Progress is tracked by the player’s current numbered square toward the final Paramapadham goal square.',
+        pointBreakdown: [
+          'Normal roll: Advance +1 square per pip shown on the die.',
+          'Virtue Ladder: Jump upward instantly (points = top square − bottom square).',
+          'Vice Snake: Slide downward (penalty = snake head − snake tail).',
+          'Exact finish bonus: Roll the exact remaining number needed to enter the final square.',
+        ],
+        exampleCalculation:
+            'At square 18, roll 4 → land on 22 (Ladder to 44) = +26 total progress gain in one turn.',
+        winningCondition:
+            'The first player to land squarely on the final Paramapadham square (e.g., 100 or 132 depending on board size) by an exact roll wins.',
+      ),
       accentColor: AppColors.brown,
       icon: AppIcons.paramapadham,
     ),
@@ -369,6 +471,21 @@ abstract final class SeedGames {
         'Entering the inner winning path before scoring a valid capture is disallowed.',
         'Moving a token backward or skipping spaces forfeits the extra roll bonus.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Token Home Race & Capture Tracking',
+        summary:
+            'Scores track how many of your tokens safely complete the circuit into the central home plus captures made.',
+        pointBreakdown: [
+          'Daya roll values: 1 (tayam), 2, 3, 4, 5, 6, and 12 (double blank/full depending on die set).',
+          'Bonus roll triggers: Rolling 1, 5, 6, or 12 awards an additional roll.',
+          'Opponent capture: Sends rival home, unlocks your inner winning path, and grants 1 bonus roll.',
+          'Token reaches home: 1 finished-token point (typically out of 4 or 6 tokens).',
+        ],
+        exampleCalculation:
+            'Player finishes 3 tokens home (3/4) and records 2 captures, unlocking the final safe column for the last token.',
+        winningCondition:
+            'The first player (or team partnership) to bring ALL of their tokens completely into the central home square wins.',
+      ),
       accentColor: AppColors.orange,
       icon: AppIcons.dayakattai,
     ),
@@ -413,6 +530,21 @@ abstract final class SeedGames {
         'Using cracked or excessively sharp makeshift tips is disallowed for safety.',
         'Touching or steadying a spinning top after release ends that player’s attempt.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Spin Duration & Knockout Points',
+        summary:
+            'Depending on play mode, players score by total spinning seconds, clean palm catches, or ring knockouts.',
+        pointBreakdown: [
+          'Duration mode: 1 point per second the top stays spinning inside the circle.',
+          'Clean palm lift: +5 bonus points when scooped smoothly onto the palm while spinning.',
+          'Knockout ("Kottu"): +3 points for bumping a rival top cleanly outside the arena ring.',
+          'Zero-spin misfire: 0 points for that launch attempt.',
+        ],
+        exampleCalculation:
+            '22 seconds spin (22 pts) + clean palm catch (+5 pts) = 27 points for the turn.',
+        winningCondition:
+            'In duration play, the longest-spinning or highest-scoring top wins. In knockout mode, the last top remaining upright inside the circle wins.',
+      ),
       accentColor: AppColors.green,
       icon: AppIcons.bambaram,
     ),
@@ -458,6 +590,21 @@ abstract final class SeedGames {
         'Dropping the staff recklessly or continuing after the referee calls halt results in a penalty.',
         'Unsportsmanlike conduct or ignoring safety instructions ends the match immediately.',
       ],
+      scoring: ScoringGuide(
+        methodTitle: 'Judge-Scored Touch & Form Points',
+        summary:
+            'In competitive bouts, referees award points for controlled legal touches; solo forms are scored on rhythm, balance, and precision.',
+        pointBreakdown: [
+          'Valid touch (torso/shoulders/legs): 1 point per clean controlled tap.',
+          'Headgear-zone touch (sanctioned bouts): 2 points for clean technical contact.',
+          'Solo form rubric: Up to 10 pts each for stance/footwork, staff speed, fluidity, and focus.',
+          'Safety foul deduction: −1 point (repeated fouls lead to disqualification).',
+        ],
+        exampleCalculation:
+            'Round 1: 4 legal touches (4 pts) + 1 headgear touch (2 pts) − 1 penalty = 5 net bout points.',
+        winningCondition:
+            'The practitioner with the highest net score at the end of all timed rounds — or highest judge total in form displays — wins.',
+      ),
       accentColor: AppColors.brown,
       icon: AppIcons.silambam,
       imageAsset: 'assets/images/games/silambam.png',
