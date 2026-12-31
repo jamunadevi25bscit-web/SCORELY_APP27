@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../data/quiz_data.dart';
 import '../models/quiz_result.dart';
+import '../providers/app_state_provider.dart';
 import 'quiz_result_screen.dart';
 
 /// Interactive multiple-choice quiz testing knowledge of traditional Indian games.
@@ -41,6 +43,11 @@ class _QuizScreenState extends State<QuizScreen> {
         questions: QuizData.questions,
         answers: _answers,
       );
+      context.read<AppStateProvider>().recordQuizResult(
+            earnedMarks: result.earnedMarks,
+            totalMarks: result.totalMarks,
+            percentage: result.percentage,
+          );
       final navigator = Navigator.of(context);
       if (navigator.canPop()) {
         navigator.pushReplacement(

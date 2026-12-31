@@ -814,10 +814,69 @@ void main() {
     await tester.tap(find.descendant(of: navBar, matching: find.text('Profile')));
     await tester.pumpAndSettle();
     expect(find.text('Heritage Player'), findsOneWidget);
+    expect(find.text('Quiz Performance'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Appearance'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Appearance'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Dark'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
     expect(prefs.getString('scorely_theme_mode'), 'dark');
+  });
+
+  testWidgets('ProfileScreen edits user info, shows favourites and quiz performance',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({
+      AppConstants.favouriteGamesKey: ['pallanguzhi'],
+      AppConstants.quizAttemptsKey: 2,
+      AppConstants.quizBestMarksKey: 90,
+      AppConstants.quizLastMarksKey: 80,
+      AppConstants.quizTotalMarksKey: 100,
+      AppConstants.quizBestPercentKey: 90.0,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    final navBar = find.byType(NavigationBar);
+    await tester.tap(find.descendant(of: navBar, matching: find.text('Profile')));
+    await tester.pumpAndSettle();
+
+    // User info & persisted quiz performance
+    expect(find.text('Heritage Player'), findsOneWidget);
+    expect(find.text('Tradition Scholar'), findsOneWidget);
+    expect(find.text('90% best'), findsOneWidget);
+    expect(find.text('90 / 100'), findsOneWidget);
+    expect(find.text('80 / 100'), findsOneWidget);
+
+    // Edit profile info and verify persistence
+    await tester.tap(find.byTooltip('Edit profile'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Anu');
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Anu'), findsOneWidget);
+    expect(prefs.getString(AppConstants.userNameKey), 'Anu');
+
+    // Favourite games section displays persisted game
+    await tester.scrollUntilVisible(
+      find.text('Favourite Games (1)'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Favourite Games (1)'), findsOneWidget);
+    expect(find.text('Pallanguzhi'), findsOneWidget);
   });
 }

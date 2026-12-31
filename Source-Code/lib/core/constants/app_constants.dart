@@ -8,6 +8,14 @@ abstract final class AppConstants {
   // SharedPreferences keys
   static const String themeModeKey = 'scorely_theme_mode';
   static const String favouriteGamesKey = 'scorely_favourite_games';
+  static const String userNameKey = 'scorely_user_name';
+  static const String userLocationKey = 'scorely_user_location';
+  static const String userBioKey = 'scorely_user_bio';
+  static const String quizAttemptsKey = 'scorely_quiz_attempts';
+  static const String quizBestMarksKey = 'scorely_quiz_best_marks';
+  static const String quizLastMarksKey = 'scorely_quiz_last_marks';
+  static const String quizTotalMarksKey = 'scorely_quiz_total_marks';
+  static const String quizBestPercentKey = 'scorely_quiz_best_percent';
 
   // Brand Assets
   static const String logoAssetPath = 'assets/images/scorely_logo.png';
