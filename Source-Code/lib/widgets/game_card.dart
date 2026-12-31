@@ -60,22 +60,47 @@ class GameCard extends StatelessWidget {
                 Positioned(
                   top: 10,
                   left: 10,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: game.accentColor.withValues(alpha: 0.94),
-                      borderRadius: BorderRadius.circular(99),
-                    ),
-                    child: Text(
-                      game.category,
-                      style: textTheme.labelSmall?.copyWith(
-                        color: AppColors.creamCard,
-                        fontWeight: FontWeight.w700,
+                  child: Row(
+                    mainAxisSize: .min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: game.accentColor.withValues(alpha: 0.94),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Text(
+                          game.category,
+                          style: textTheme.labelSmall?.copyWith(
+                            color: AppColors.creamCard,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
-                    ),
+                      if (!compact) ...[
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.creamCard.withValues(alpha: 0.92),
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                          child: Text(
+                            game.environment.label,
+                            style: textTheme.labelSmall?.copyWith(
+                              color: AppColors.brownDark,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
                 if (index != null)

@@ -1,5 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Primary play setting used for Indoor / Outdoor filtering.
+enum PlayEnvironment {
+  indoor('Indoor'),
+  outdoor('Outdoor');
+
+  const PlayEnvironment(this.label);
+  final String label;
+}
+
 /// Structured explanation of how points are earned and matches are won.
 class ScoringGuide {
   const ScoringGuide({
@@ -37,6 +46,7 @@ class GameItem {
     required this.rules,
     required this.foulsAndPenalties,
     required this.scoring,
+    required this.environment,
     required this.accentColor,
     required this.icon,
     this.imageAsset,
@@ -60,6 +70,7 @@ class GameItem {
   final List<String> rules;
   final List<String> foulsAndPenalties;
   final ScoringGuide scoring;
+  final PlayEnvironment environment;
   final Color accentColor;
   final IconData icon;
   final String? imageAsset;

@@ -31,3 +31,8 @@ git_push
 [LSHIFT]PHASE_4_-_[LSHIFT]INTERACTIVE__FEATURES_[RSHIFT]
 [LSHIFT]PROMPT_16_-_[LSHIFT]Search_[LSHIFT]Function[RSHIFT]
 [LSHIFT]Implement_a_working_search_bar_to_find___traditional_games_by_name.git_add_.
+git_commit_-m_[LSHIFT]'[LSHIFT]Prompt_15[LSHIFT]-_[BACKSPACE][LSHIFT]Interesting_[LSHIFT]Facy[BACKSPACE]ts_[LSHIFT]Screen[LSHIFT];[BACKSPACE][LSHIFT]'
+git_push
+[LSHIFT]PROMPT_17_-_[LSHIFT]cato[BACKSPACE]egory__[LSHIFT]Filter[RSHIFT]
+[RSHIFT]
+[LSHIFT]add_filters_for_indoor_[BACKSPACE]_games_,outdoor_games_and_game_categoriesgit_add_.

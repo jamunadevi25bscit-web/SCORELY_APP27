@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../core/utils/game_search.dart';
-import '../data/seed_games.dart';
 import '../models/game_item.dart';
+import '../widgets/category_filter_bar.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/game_artwork.dart';
 import 'game_details_screen.dart';
@@ -26,6 +26,7 @@ class _GameSearchScreenState extends State<GameSearchScreen> {
   late final TextEditingController _searchController;
   final List<String> _recentQueries = [];
   String _query = '';
+  String _selectedEnvironment = GameSearch.envAll;
   String _selectedCategory = 'All';
 
   @override
@@ -65,6 +66,7 @@ class _GameSearchScreenState extends State<GameSearchScreen> {
     _searchController.clear();
     setState(() {
       _query = '';
+      _selectedEnvironment = GameSearch.envAll;
       _selectedCategory = 'All';
     });
   }
@@ -85,8 +87,11 @@ class _GameSearchScreenState extends State<GameSearchScreen> {
     final results = GameSearch.findGames(
       _query,
       category: _selectedCategory,
+      environment: _selectedEnvironment,
     );
-    final isSearching = _query.trim().isNotEmpty || _selectedCategory != 'All';
+    final isSearching = _query.trim().isNotEmpty ||
+        _selectedEnvironment != GameSearch.envAll ||
+        _selectedCategory != 'All';
 
     return Scaffold(
       appBar: AppBar(
@@ -126,24 +131,15 @@ class _GameSearchScreenState extends State<GameSearchScreen> {
       body: Column(
         crossAxisAlignment: .start,
         children: [
-          // Category filter chips
-          SizedBox(
-            height: 46,
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              scrollDirection: Axis.horizontal,
-              itemCount: SeedGames.categories.length,
-              separatorBuilder: (context, index) => const SizedBox(width: 8),
-              itemBuilder: (context, index) {
-                final category = SeedGames.categories[index];
-                return ChoiceChip(
-                  label: Text(category),
-                  selected: _selectedCategory == category,
-                  onSelected: (_) =>
-                      setState(() => _selectedCategory = category),
-                );
-              },
-            ),
+          // Indoor / Outdoor & Category filter controls
+          const SizedBox(height: 4),
+          CategoryFilterBar(
+            selectedEnvironment: _selectedEnvironment,
+            selectedCategory: _selectedCategory,
+            onEnvironmentChanged: (env) =>
+                setState(() => _selectedEnvironment = env),
+            onCategoryChanged: (category) =>
+                setState(() => _selectedCategory = category),
           ),
 
           // Live count / helper header
@@ -302,7 +298,7 @@ class _SearchResultCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      '${game.region} · ${game.players}',
+                      '${game.environment.label} · ${game.region} · ${game.players}',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),

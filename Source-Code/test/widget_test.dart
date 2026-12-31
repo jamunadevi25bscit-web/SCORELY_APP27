@@ -427,9 +427,28 @@ void main() {
     expect(find.text('1'), findsOneWidget);
   });
 
-  test('GameSearch ranks exact name prefix matches first and handles empty queries', () {
+  test('GameSearch ranks exact name prefix matches and filters Indoor/Outdoor', () {
     final all = GameSearch.findGames('');
     expect(all.length, 10);
+
+    final indoor = GameSearch.findGames('', environment: GameSearch.envIndoor);
+    expect(
+      indoor.map((g) => g.name).toList(),
+      ['Pallanguzhi', 'Paramapadham', 'Dayakattai'],
+    );
+
+    final outdoor = GameSearch.findGames('', environment: GameSearch.envOutdoor);
+    expect(outdoor.length, 7);
+
+    final indoorBoard = GameSearch.findGames(
+      '',
+      environment: GameSearch.envIndoor,
+      category: 'Board',
+    );
+    expect(
+      indoorBoard.map((g) => g.name).toList(),
+      ['Paramapadham', 'Dayakattai'],
+    );
 
     final kho = GameSearch.findGames('kho');
     expect(kho.first.name, 'Kho-Kho');
@@ -439,6 +458,52 @@ void main() {
 
     final none = GameSearch.findGames('zzzz-nonexistent');
     expect(none, isEmpty);
+  });
+
+  testWidgets('CategoryFilterBar filters Indoor, Outdoor, and category games',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    // Navigate to Games tab
+    await tester.tap(find.text('Games'));
+    await tester.pumpAndSettle();
+    expect(find.text('10'), findsOneWidget);
+
+    // Filter to Indoor games -> 3 games
+    await tester.tap(
+      find.descendant(
+        of: find.byType(SegmentedButton<String>).last,
+        matching: find.text('Indoor'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('3'), findsOneWidget);
+
+    // Combine with Board category -> 2 games (Paramapadham, Dayakattai)
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Board').last);
+    await tester.pumpAndSettle();
+    expect(find.text('2'), findsOneWidget);
+
+    // Switch to Outdoor with All category -> 7 games
+    await tester.tap(find.widgetWithText(ChoiceChip, 'All').last);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(SegmentedButton<String>).last,
+        matching: find.text('Outdoor'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('7'), findsOneWidget);
   });
 
   testWidgets('GameSearchScreen searches games by name and opens details',

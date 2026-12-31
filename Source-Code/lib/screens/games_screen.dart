@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_icons.dart';
 import '../core/utils/game_search.dart';
-import '../data/seed_games.dart';
 import '../models/game_item.dart';
+import '../widgets/category_filter_bar.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/game_card.dart';
 import 'game_details_screen.dart';
@@ -20,6 +20,7 @@ class GamesScreen extends StatefulWidget {
 class _GamesScreenState extends State<GamesScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
+  String _selectedEnvironment = GameSearch.envAll;
   String _selectedCategory = 'All';
   bool _isGridView = false;
 
@@ -32,12 +33,14 @@ class _GamesScreenState extends State<GamesScreen> {
   List<GameItem> get _filteredGames => GameSearch.findGames(
         _searchQuery,
         category: _selectedCategory,
+        environment: _selectedEnvironment,
       );
 
   void _resetFilters() {
     setState(() {
       _searchController.clear();
       _searchQuery = '';
+      _selectedEnvironment = GameSearch.envAll;
       _selectedCategory = 'All';
     });
   }
@@ -112,23 +115,13 @@ class _GamesScreenState extends State<GamesScreen> {
               ),
             ),
           ),
-          SizedBox(
-            height: 44,
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              scrollDirection: Axis.horizontal,
-              itemCount: SeedGames.categories.length,
-              separatorBuilder: (context, index) => const SizedBox(width: 8),
-              itemBuilder: (context, index) {
-                final category = SeedGames.categories[index];
-                return ChoiceChip(
-                  label: Text(category),
-                  selected: _selectedCategory == category,
-                  onSelected: (_) =>
-                      setState(() => _selectedCategory = category),
-                );
-              },
-            ),
+          CategoryFilterBar(
+            selectedEnvironment: _selectedEnvironment,
+            selectedCategory: _selectedCategory,
+            onEnvironmentChanged: (env) =>
+                setState(() => _selectedEnvironment = env),
+            onCategoryChanged: (category) =>
+                setState(() => _selectedCategory = category),
           ),
           const SizedBox(height: 8),
           Expanded(

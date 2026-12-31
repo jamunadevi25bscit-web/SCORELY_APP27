@@ -81,4 +81,7 @@ abstract final class AppIcons {
   static const IconData bookmarkFilled = Icons.bookmark_rounded;
   static const IconData shuffle = Icons.shuffle_rounded;
   static const IconData globe = Icons.language_rounded;
+  static const IconData indoor = Icons.home_work_rounded;
+  static const IconData outdoor = Icons.park_rounded;
+  static const IconData filter = Icons.filter_list_rounded;
 }

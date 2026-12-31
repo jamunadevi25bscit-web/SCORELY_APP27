@@ -9,6 +9,7 @@ import '../data/seed_games.dart';
 import '../models/game_item.dart';
 import '../providers/app_state_provider.dart';
 import '../widgets/app_drawer.dart';
+import '../widgets/category_filter_bar.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/featured_game_card.dart';
 import '../widgets/scorely_logo.dart';
@@ -28,6 +29,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
+  String _selectedEnvironment = GameSearch.envAll;
   String _selectedCategory = 'All';
 
   @override
@@ -38,13 +40,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<GameItem> get _filteredGames {
     final query = _searchQuery.trim();
-    final source =
-        query.isEmpty && _selectedCategory == 'All'
-            ? SeedGames.featured
-            : SeedGames.all;
+    final source = query.isEmpty &&
+            _selectedEnvironment == GameSearch.envAll &&
+            _selectedCategory == 'All'
+        ? SeedGames.featured
+        : SeedGames.all;
     return GameSearch.findGames(
       query,
       category: _selectedCategory,
+      environment: _selectedEnvironment,
       source: source,
     );
   }
@@ -53,6 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _searchController.clear();
       _searchQuery = '';
+      _selectedEnvironment = GameSearch.envAll;
       _selectedCategory = 'All';
     });
   }
@@ -68,8 +73,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final games = _filteredGames;
-    final isFiltering =
-        _searchQuery.trim().isNotEmpty || _selectedCategory != 'All';
+    final isFiltering = _searchQuery.trim().isNotEmpty ||
+        _selectedEnvironment != GameSearch.envAll ||
+        _selectedCategory != 'All';
 
     return Scaffold(
       drawer: AppDrawer(
@@ -203,23 +209,15 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 12),
 
-          // Category Chips
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: SeedGames.categories.map((category) {
-                final selected = _selectedCategory == category;
-                return Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
-                    label: Text(category),
-                    selected: selected,
-                    onSelected: (_) =>
-                        setState(() => _selectedCategory = category),
-                  ),
-                );
-              }).toList(growable: false),
-            ),
+          // Indoor / Outdoor & Category Filter Controls
+          CategoryFilterBar(
+            selectedEnvironment: _selectedEnvironment,
+            selectedCategory: _selectedCategory,
+            padding: EdgeInsets.zero,
+            onEnvironmentChanged: (env) =>
+                setState(() => _selectedEnvironment = env),
+            onCategoryChanged: (category) =>
+                setState(() => _selectedCategory = category),
           ),
           const SizedBox(height: 18),
 
