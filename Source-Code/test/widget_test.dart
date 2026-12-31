@@ -48,11 +48,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 2200));
     await tester.pump(const Duration(milliseconds: 600));
 
-    expect(find.text('Welcome to SCORELY'), findsOneWidget);
+    expect(find.text('Namaste, Player!'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
-  testWidgets('ScorelyApp renders shell, palette, and switches tabs',
+  testWidgets('HomeScreen supports search, Explore sheet, drawer, and tabs',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
@@ -65,11 +65,50 @@ void main() {
       ),
     );
 
-    expect(find.text('Welcome to SCORELY'), findsOneWidget);
+    // Welcome banner, logo, featured games
+    expect(find.text('Namaste, Player!'), findsOneWidget);
     expect(find.byType(ScorelyLogo), findsWidgets);
-    expect(find.text('Brand Palette'), findsOneWidget);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('Featured Games'), findsOneWidget);
+    expect(find.text('Pachisi'), findsOneWidget);
 
+    // Search filters games
+    await tester.enterText(find.byType(TextField), 'Pallanguzhi');
+    await tester.pumpAndSettle();
+    expect(find.text('Matching Games (1)'), findsOneWidget);
+    expect(find.text('Pallanguzhi'), findsWidgets);
+
+    // Clear search
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Featured Games'), findsOneWidget);
+
+    // Scroll to Explore Games CTA button and verify it opens the catalog sheet
+    final exploreButton = find.widgetWithText(FilledButton, 'Explore Games');
+    await tester.scrollUntilVisible(
+      exploreButton,
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(exploreButton, findsOneWidget);
+
+    // Navigation drawer opens and shows menu items
+    await tester.tap(find.byTooltip('Navigation menu'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Drawer), findsOneWidget);
+    final drawerExplore = find.descendant(
+      of: find.byType(Drawer),
+      matching: find.text('Explore Games'),
+    );
+    expect(drawerExplore, findsOneWidget);
+    await tester.tap(drawerExplore);
+    await tester.pumpAndSettle();
+    expect(find.text('Explore Traditional Games'), findsOneWidget);
+
+    // Dismiss bottom sheet by tapping barrier
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+
+    // Bottom navigation switches tabs & persists dark mode
     await tester.tap(find.text('Scores'));
     await tester.pumpAndSettle();
     expect(find.text('No scores yet'), findsOneWidget);

@@ -28,4 +28,22 @@ abstract final class AppIcons {
   static const IconData add = Icons.add_rounded;
   static const IconData trophy = Icons.emoji_events_rounded;
   static const IconData check = Icons.check_circle_rounded;
+
+  // Home, Search & Games
+  static const IconData menu = Icons.menu_rounded;
+  static const IconData search = Icons.search_rounded;
+  static const IconData clear = Icons.close_rounded;
+  static const IconData explore = Icons.explore_rounded;
+  static const IconData arrowForward = Icons.arrow_forward_rounded;
+  static const IconData players = Icons.group_rounded;
+  static const IconData time = Icons.schedule_rounded;
+  static const IconData location = Icons.place_rounded;
+  static const IconData boardGame = Icons.grid_on_rounded;
+  static const IconData outdoorGame = Icons.directions_run_rounded;
+  static const IconData strategyGame = Icons.extension_rounded;
+  static const IconData seedGame = Icons.grain_rounded;
+  static const IconData tabletopGame = Icons.adjust_rounded;
+  static const IconData fieldGame = Icons.sports_cricket_rounded;
+  static const IconData spark = Icons.auto_awesome_rounded;
+  static const IconData star = Icons.star_rounded;
 }

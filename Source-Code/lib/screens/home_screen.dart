@@ -1,32 +1,287 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
-import '../core/theme/app_typography.dart';
+import '../data/seed_games.dart';
+import '../models/game_item.dart';
+import '../providers/app_state_provider.dart';
+import '../widgets/app_drawer.dart';
+import '../widgets/empty_state_view.dart';
+import '../widgets/featured_game_card.dart';
 import '../widgets/scorely_logo.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+  String _selectedCategory = 'All';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<GameItem> get _filteredGames {
+    final query = _searchQuery.trim().toLowerCase();
+    final source =
+        query.isEmpty && _selectedCategory == 'All'
+            ? SeedGames.featured
+            : SeedGames.all;
+
+    return source.where((game) {
+      final matchesCategory =
+          _selectedCategory == 'All' || game.category == _selectedCategory;
+      if (!matchesCategory) return false;
+
+      if (query.isEmpty) return true;
+      return game.name.toLowerCase().contains(query) ||
+          game.region.toLowerCase().contains(query) ||
+          game.category.toLowerCase().contains(query) ||
+          game.tagline.toLowerCase().contains(query);
+    }).toList(growable: false);
+  }
+
+  void _resetFilters() {
+    setState(() {
+      _searchController.clear();
+      _searchQuery = '';
+      _selectedCategory = 'All';
+    });
+  }
+
+  void _showGameDetailSheet(GameItem game) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      backgroundColor: colorScheme.surface,
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+            child: Column(
+              mainAxisSize: .min,
+              crossAxisAlignment: .start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: game.accentColor,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Icon(
+                        game.icon,
+                        size: 28,
+                        color: AppColors.creamCard,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: .start,
+                        children: [
+                          Text(
+                            game.name,
+                            style: textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${game.region} · ${game.category}',
+                            style: textTheme.labelMedium?.copyWith(
+                              color: colorScheme.primary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  game.description,
+                  style: textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _MetaChip(icon: AppIcons.players, label: game.players),
+                    _MetaChip(icon: AppIcons.time, label: game.duration),
+                    _MetaChip(icon: AppIcons.star, label: game.difficulty),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      this.context.read<AppStateProvider>().setSelectedIndex(1);
+                    },
+                    icon: const Icon(AppIcons.scoresSelected),
+                    label: Text('Track ${game.name} Scores'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _showExploreGamesSheet() {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      backgroundColor: colorScheme.surface,
+      builder: (sheetContext) {
+        return DraggableScrollableSheet(
+          initialChildSize: 0.72,
+          minChildSize: 0.45,
+          maxChildSize: 0.92,
+          expand: false,
+          builder: (context, scrollController) {
+            return Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                  child: Row(
+                    children: [
+                      Icon(AppIcons.explore, color: colorScheme.primary),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Explore Traditional Games',
+                        style: textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '${SeedGames.all.length} games',
+                        style: textTheme.labelMedium?.copyWith(
+                          color: colorScheme.secondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(),
+                Expanded(
+                  child: ListView.separated(
+                    controller: scrollController,
+                    padding: const EdgeInsets.all(16),
+                    itemCount: SeedGames.all.length,
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 10),
+                    itemBuilder: (context, index) {
+                      final game = SeedGames.all[index];
+                      return Card(
+                        child: ListTile(
+                          leading: Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: game.accentColor,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Icon(
+                              game.icon,
+                              size: 20,
+                              color: AppColors.creamCard,
+                            ),
+                          ),
+                          title: Text(game.name),
+                          subtitle: Text(
+                            '${game.region} · ${game.players} · ${game.category}',
+                          ),
+                          trailing: Icon(
+                            AppIcons.arrowForward,
+                            size: 18,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                          onTap: () {
+                            Navigator.of(sheetContext).pop();
+                            _showGameDetailSheet(game);
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final appState = context.watch<AppStateProvider>();
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final games = _filteredGames;
+    final isFiltering = _searchQuery.trim().isNotEmpty || _selectedCategory != 'All';
+
     return Scaffold(
+      drawer: AppDrawer(
+        selectedIndex: appState.selectedIndex,
+        onSelectTab: appState.setSelectedIndex,
+        onExplore: _showExploreGamesSheet,
+      ),
       appBar: AppBar(
+        leading: Builder(
+          builder: (context) => IconButton(
+            tooltip: 'Navigation menu',
+            icon: const Icon(AppIcons.menu),
+            onPressed: () => Scaffold.of(context).openDrawer(),
+          ),
+        ),
         title: const Row(
           children: [
-            ScorelyLogo(size: 36),
+            ScorelyLogo(size: 32),
             SizedBox(width: 10),
             Text(AppConstants.appName),
           ],
         ),
+        actions: [
+          IconButton(
+            tooltip: isDark ? 'Switch to light theme' : 'Switch to dark theme',
+            icon: Icon(isDark ? AppIcons.themeLight : AppIcons.themeDark),
+            onPressed: () => appState.setThemeMode(
+              isDark ? ThemeMode.light : ThemeMode.dark,
+            ),
+          ),
+          const SizedBox(width: 4),
+        ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
+          // Welcome Banner
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -35,19 +290,42 @@ class HomeScreen extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(22),
+              boxShadow: [
+                BoxShadow(
+                  color: colorScheme.primary.withValues(alpha: 0.22),
+                  blurRadius: 18,
+                  offset: const Offset(0, 8),
+                ),
+              ],
             ),
             child: Row(
-              crossAxisAlignment: .center,
               children: [
-                const ScorelyLogo(size: 72),
-                const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: .start,
                     children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.creamCard.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Text(
+                          AppConstants.appTagline,
+                          style: textTheme.labelSmall?.copyWith(
+                            color: AppColors.creamCard,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
                       Text(
-                        'Welcome to ${AppConstants.appName}',
+                        'Namaste, Player!',
                         style: textTheme.headlineSmall?.copyWith(
                           color: AppColors.creamCard,
                           fontWeight: FontWeight.w700,
@@ -55,119 +333,198 @@ class HomeScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Celebrating traditional Indian games with a warm orange, green, brown, and cream Material 3 experience.',
-                        style: textTheme.bodyMedium?.copyWith(
+                        'Welcome to ${AppConstants.appName}. Rediscover timeless Indian games and keep every match alive.',
+                        style: textTheme.bodySmall?.copyWith(
                           color: AppColors.cream.withValues(alpha: 0.94),
                         ),
                       ),
                     ],
                   ),
                 ),
+                const SizedBox(width: 12),
+                const ScorelyLogo(size: 68),
               ],
             ),
           ),
           const SizedBox(height: 16),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: .start,
-                children: [
-                  Text(
-                    'Brand Palette',
-                    style: textTheme.titleMedium,
+
+          // Search Bar
+          TextField(
+            controller: _searchController,
+            onChanged: (value) => setState(() => _searchQuery = value),
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: 'Search games, regions, or categories...',
+              prefixIcon: Icon(AppIcons.search, color: colorScheme.primary),
+              suffixIcon: _searchQuery.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: 'Clear search',
+                      icon: const Icon(AppIcons.clear),
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _searchQuery = '');
+                      },
+                    ),
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // Category Chips
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: SeedGames.categories.map((category) {
+                final selected = _selectedCategory == category;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(category),
+                    selected: selected,
+                    onSelected: (_) =>
+                        setState(() => _selectedCategory = category),
                   ),
-                  const SizedBox(height: 12),
-                  const Row(
-                    children: [
-                      Expanded(
-                        child: _ColorSwatchTile(
-                          label: 'Orange',
-                          hex: '#D96B1F',
-                          color: AppColors.orange,
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Expanded(
-                        child: _ColorSwatchTile(
-                          label: 'Green',
-                          hex: '#2E6F40',
-                          color: AppColors.green,
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Expanded(
-                        child: _ColorSwatchTile(
-                          label: 'Brown',
-                          hex: '#5C3D2E',
-                          color: AppColors.brown,
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Expanded(
-                        child: _ColorSwatchTile(
-                          label: 'Cream',
-                          hex: '#FAF3E0',
-                          color: AppColors.cream,
-                          bordered: true,
-                        ),
-                      ),
-                    ],
+                );
+              }).toList(growable: false),
+            ),
+          ),
+          const SizedBox(height: 18),
+
+          // Featured Games Header
+          Row(
+            children: [
+              Icon(
+                isFiltering ? AppIcons.search : AppIcons.spark,
+                size: 20,
+                color: colorScheme.primary,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  isFiltering
+                      ? 'Matching Games (${games.length})'
+                      : 'Featured Games',
+                  style: textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
                   ),
-                ],
+                ),
+              ),
+              TextButton(
+                onPressed: _showExploreGamesSheet,
+                child: const Text('See all'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+
+          // Featured Games Content
+          if (games.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: EmptyStateView(
+                  icon: AppIcons.search,
+                  title: 'No matching games',
+                  message: 'Try another keyword or clear your filters to browse all games.',
+                  action: OutlinedButton(
+                    onPressed: _resetFilters,
+                    child: const Text('Reset Filters'),
+                  ),
+                ),
+              ),
+            )
+          else if (!isFiltering)
+            SizedBox(
+              height: 206,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: games.length,
+                separatorBuilder: (context, index) => const SizedBox(width: 12),
+                itemBuilder: (context, index) {
+                  final game = games[index];
+                  return FeaturedGameCard(
+                    game: game,
+                    onTap: () => _showGameDetailSheet(game),
+                  );
+                },
+              ),
+            )
+          else
+            Column(
+              children: games.map((game) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Card(
+                    child: ListTile(
+                      leading: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: game.accentColor,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          game.icon,
+                          size: 20,
+                          color: AppColors.creamCard,
+                        ),
+                      ),
+                      title: Text(game.name),
+                      subtitle: Text('${game.region} · ${game.tagline}'),
+                      trailing: Icon(
+                        AppIcons.arrowForward,
+                        size: 18,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      onTap: () => _showGameDetailSheet(game),
+                    ),
+                  ),
+                );
+              }).toList(growable: false),
+            ),
+
+          const SizedBox(height: 20),
+
+          // Primary Explore CTA Button
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: _showExploreGamesSheet,
+              icon: const Icon(AppIcons.explore),
+              label: const Text('Explore Games'),
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
               ),
             ),
           ),
           const SizedBox(height: 16),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: .start,
-                children: [
-                  Text(
-                    'Configured Foundations',
-                    style: textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 12),
-                  const _SetupRow(
-                    icon: AppIcons.palette,
-                    label: 'Material 3 Theme',
-                    value: 'Light & Dark',
-                  ),
-                  const Divider(height: 16),
-                  const _SetupRow(
-                    icon: AppIcons.typography,
-                    label: 'Typography',
-                    value: '${AppTypography.displayFontFamily} / ${AppTypography.bodyFontFamily}',
-                  ),
-                  const Divider(height: 16),
-                  const _SetupRow(
-                    icon: AppIcons.icons,
-                    label: 'Icon System',
-                    value: 'Rounded Material',
-                  ),
-                  const Divider(height: 16),
-                  const _SetupRow(
-                    icon: AppIcons.layers,
-                    label: 'State Management',
-                    value: 'Provider',
-                  ),
-                  const Divider(height: 16),
-                  const _SetupRow(
-                    icon: AppIcons.storage,
-                    label: 'Local Persistence',
-                    value: 'SQLite & Prefs',
-                  ),
-                  const Divider(height: 16),
-                  const _SetupRow(
-                    icon: AppIcons.chart,
-                    label: 'Charts & Analytics',
-                    value: 'fl_chart',
-                  ),
-                ],
+
+          // Compact Heritage Highlights Row
+          Row(
+            children: [
+              Expanded(
+                child: _HighlightStatCard(
+                  value: '${SeedGames.all.length}',
+                  label: 'Games',
+                  color: colorScheme.primary,
+                ),
               ),
-            ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _HighlightStatCard(
+                  value: '5+',
+                  label: 'Regions',
+                  color: colorScheme.secondary,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _HighlightStatCard(
+                  value: '100%',
+                  label: 'Offline',
+                  color: colorScheme.tertiary,
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -175,79 +532,53 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _ColorSwatchTile extends StatelessWidget {
-  const _ColorSwatchTile({
-    required this.label,
-    required this.hex,
-    required this.color,
-    this.bordered = false,
-  });
+class _MetaChip extends StatelessWidget {
+  const _MetaChip({required this.icon, required this.label});
 
+  final IconData icon;
   final String label;
-  final String hex;
-  final Color color;
-  final bool bordered;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
-
-    return Column(
-      children: [
-        Container(
-          height: 44,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(12),
-            border: bordered
-                ? Border.all(color: colorScheme.outline)
-                : null,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(label, style: textTheme.labelMedium),
-        Text(hex, style: textTheme.labelSmall),
-      ],
+    return Chip(
+      avatar: Icon(icon, size: 16, color: colorScheme.primary),
+      label: Text(label),
     );
   }
 }
 
-class _SetupRow extends StatelessWidget {
-  const _SetupRow({
-    required this.icon,
-    required this.label,
+class _HighlightStatCard extends StatelessWidget {
+  const _HighlightStatCard({
     required this.value,
+    required this.label,
+    required this.color,
   });
 
-  final IconData icon;
-  final String label;
   final String value;
+  final String label;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(6),
-          decoration: BoxDecoration(
-            color: colorScheme.secondaryContainer,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(icon, size: 18, color: colorScheme.onSecondaryContainer),
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: textTheme.headlineSmall?.copyWith(
+                color: color,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(label, style: textTheme.labelMedium),
+          ],
         ),
-        const SizedBox(width: 12),
-        Expanded(child: Text(label, style: textTheme.bodyMedium)),
-        Text(
-          value,
-          style: textTheme.labelMedium?.copyWith(
-            color: colorScheme.tertiary,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
