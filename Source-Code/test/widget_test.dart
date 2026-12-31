@@ -8,6 +8,7 @@ import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/data/seed_games.dart';
+import 'package:scorely/screens/facts_screen.dart';
 import 'package:scorely/screens/game_details_screen.dart';
 import 'package:scorely/screens/heritage_screen.dart';
 import 'package:scorely/screens/how_to_play_screen.dart';
@@ -369,6 +370,50 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Also Cherished: Chadugudu (Kabaddi)'), findsOneWidget);
+  });
+
+  testWidgets('FactsScreen cycles spotlight fact, bookmarks, and filters',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    final factsCard = find.text('Interesting Facts');
+    await tester.scrollUntilVisible(
+      factsCard,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(factsCard);
+    await tester.pumpAndSettle();
+    await tester.tap(factsCard);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(FactsScreen), findsOneWidget);
+    expect(find.text('DID YOU KNOW?'), findsOneWidget);
+    expect(find.text('14'), findsOneWidget);
+
+    // Cycle spotlight card
+    await tester.tap(find.text('Next Fact'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('One Breath, Zero Equipment, Asian Games Stage'),
+      findsWidgets,
+    );
+
+    // Bookmark the first fact card and filter by saved
+    await tester.tap(find.byTooltip('Save fact').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show saved facts'));
+    await tester.pumpAndSettle();
+    expect(find.text('1'), findsOneWidget);
   });
 
   testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',

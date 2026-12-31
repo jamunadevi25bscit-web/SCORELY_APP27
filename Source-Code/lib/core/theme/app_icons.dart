@@ -77,4 +77,8 @@ abstract final class AppIcons {
   static const IconData festival = Icons.celebration_rounded;
   static const IconData fitness = Icons.fitness_center_rounded;
   static const IconData heart = Icons.favorite_rounded;
+  static const IconData bookmark = Icons.bookmark_border_rounded;
+  static const IconData bookmarkFilled = Icons.bookmark_rounded;
+  static const IconData shuffle = Icons.shuffle_rounded;
+  static const IconData globe = Icons.language_rounded;
 }

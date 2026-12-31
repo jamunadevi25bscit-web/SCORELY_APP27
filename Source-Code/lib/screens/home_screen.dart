@@ -11,6 +11,7 @@ import '../widgets/app_drawer.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/featured_game_card.dart';
 import '../widgets/scorely_logo.dart';
+import 'facts_screen.dart';
 import 'game_details_screen.dart';
 import 'heritage_screen.dart';
 import 'tamil_nadu_games_screen.dart';
@@ -473,6 +474,64 @@ class _HomeScreenState extends State<HomeScreen> {
                       AppIcons.arrowForward,
                       size: 20,
                       color: colorScheme.secondary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // Interesting Facts Card
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const FactsScreen(),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        AppIcons.lightbulb,
+                        size: 24,
+                        color: colorScheme.onPrimaryContainer,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: .start,
+                        children: [
+                          Text(
+                            'Interesting Facts',
+                            style: textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Surprising trivia, math & global roots behind every game.',
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      AppIcons.arrowForward,
+                      size: 20,
+                      color: colorScheme.primary,
                     ),
                   ],
                 ),

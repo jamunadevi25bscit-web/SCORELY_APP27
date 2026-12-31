@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
+import '../screens/facts_screen.dart';
 import '../screens/heritage_screen.dart';
 import '../screens/rules_screen.dart';
 import '../screens/score_calculator_screen.dart';
@@ -138,6 +139,19 @@ class AppDrawer extends StatelessWidget {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => const TamilNaduGamesScreen(),
+                      ),
+                    );
+                  },
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.lightbulb,
+                  label: 'Interesting Facts',
+                  selected: false,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const FactsScreen(),
                       ),
                     );
                   },
