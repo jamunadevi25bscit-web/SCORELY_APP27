@@ -7,9 +7,11 @@ import 'package:scorely/app.dart';
 import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
+import 'package:scorely/core/utils/game_search.dart';
 import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/screens/facts_screen.dart';
 import 'package:scorely/screens/game_details_screen.dart';
+import 'package:scorely/screens/game_search_screen.dart';
 import 'package:scorely/screens/heritage_screen.dart';
 import 'package:scorely/screens/how_to_play_screen.dart';
 import 'package:scorely/screens/rules_screen.dart';
@@ -239,9 +241,18 @@ void main() {
     // Open Score Calculator from drawer
     await tester.tap(find.byTooltip('Navigation menu'));
     await tester.pumpAndSettle();
+    final drawerScrollable = find.descendant(
+      of: find.byType(Drawer),
+      matching: find.byType(Scrollable),
+    );
     final calcItem = find.descendant(
       of: find.byType(Drawer),
       matching: find.text('Score Calculator'),
+    );
+    await tester.scrollUntilVisible(
+      calcItem,
+      120,
+      scrollable: drawerScrollable,
     );
     await tester.ensureVisible(calcItem);
     await tester.pumpAndSettle();
@@ -414,6 +425,62 @@ void main() {
     await tester.tap(find.byTooltip('Show saved facts'));
     await tester.pumpAndSettle();
     expect(find.text('1'), findsOneWidget);
+  });
+
+  test('GameSearch ranks exact name prefix matches first and handles empty queries', () {
+    final all = GameSearch.findGames('');
+    expect(all.length, 10);
+
+    final kho = GameSearch.findGames('kho');
+    expect(kho.first.name, 'Kho-Kho');
+
+    final gilli = GameSearch.findGames('gilli');
+    expect(gilli.map((g) => g.name).toList(), ['Gilli Danda']);
+
+    final none = GameSearch.findGames('zzzz-nonexistent');
+    expect(none, isEmpty);
+  });
+
+  testWidgets('GameSearchScreen searches games by name and opens details',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    await tester.tap(find.byTooltip('Search games'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GameSearchScreen), findsOneWidget);
+    expect(find.text('All Traditional Games (10)'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).first, 'Lagori');
+    await tester.pumpAndSettle();
+    expect(find.text('1 matching game'), findsOneWidget);
+
+    // Non-matching query shows empty state
+    await tester.enterText(find.byType(TextField).first, 'Checkers');
+    await tester.pumpAndSettle();
+    expect(find.text('No game found'), findsOneWidget);
+
+    // Quick-clear resets results
+    await tester.tap(find.widgetWithText(FilledButton, 'Clear Search'));
+    await tester.pumpAndSettle();
+    expect(find.text('All Traditional Games (10)'), findsOneWidget);
+
+    // Tap quick find chip to search Kabaddi and open details
+    await tester.tap(find.widgetWithText(ActionChip, 'Kabaddi'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 matching game'), findsOneWidget);
+    await tester.tap(find.byType(Card).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(GameDetailsScreen), findsOneWidget);
   });
 
   testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',

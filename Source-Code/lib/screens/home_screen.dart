@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
+import '../core/utils/game_search.dart';
 import '../data/seed_games.dart';
 import '../models/game_item.dart';
 import '../providers/app_state_provider.dart';
@@ -13,6 +14,7 @@ import '../widgets/featured_game_card.dart';
 import '../widgets/scorely_logo.dart';
 import 'facts_screen.dart';
 import 'game_details_screen.dart';
+import 'game_search_screen.dart';
 import 'heritage_screen.dart';
 import 'tamil_nadu_games_screen.dart';
 
@@ -35,23 +37,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   List<GameItem> get _filteredGames {
-    final query = _searchQuery.trim().toLowerCase();
+    final query = _searchQuery.trim();
     final source =
         query.isEmpty && _selectedCategory == 'All'
             ? SeedGames.featured
             : SeedGames.all;
-
-    return source.where((game) {
-      final matchesCategory =
-          _selectedCategory == 'All' || game.category == _selectedCategory;
-      if (!matchesCategory) return false;
-
-      if (query.isEmpty) return true;
-      return game.name.toLowerCase().contains(query) ||
-          game.region.toLowerCase().contains(query) ||
-          game.category.toLowerCase().contains(query) ||
-          game.tagline.toLowerCase().contains(query);
-    }).toList(growable: false);
+    return GameSearch.findGames(
+      query,
+      category: _selectedCategory,
+      source: source,
+    );
   }
 
   void _resetFilters() {
@@ -97,6 +92,15 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Search games',
+            icon: const Icon(AppIcons.search),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const GameSearchScreen(),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: isDark ? 'Switch to light theme' : 'Switch to dark theme',
             icon: Icon(isDark ? AppIcons.themeLight : AppIcons.themeDark),

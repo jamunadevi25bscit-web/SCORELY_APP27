@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_icons.dart';
+import '../core/utils/game_search.dart';
 import '../data/seed_games.dart';
 import '../models/game_item.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/game_card.dart';
 import 'game_details_screen.dart';
+import 'game_search_screen.dart';
 
 /// Displays SCORELY's catalog of 10 traditional Indian games with rich cards.
 class GamesScreen extends StatefulWidget {
@@ -27,19 +29,10 @@ class _GamesScreenState extends State<GamesScreen> {
     super.dispose();
   }
 
-  List<GameItem> get _filteredGames {
-    final query = _searchQuery.trim().toLowerCase();
-    return SeedGames.all.where((game) {
-      final matchesCategory =
-          _selectedCategory == 'All' || game.category == _selectedCategory;
-      if (!matchesCategory) return false;
-      if (query.isEmpty) return true;
-      return game.name.toLowerCase().contains(query) ||
-          game.region.toLowerCase().contains(query) ||
-          game.category.toLowerCase().contains(query) ||
-          game.tagline.toLowerCase().contains(query);
-    }).toList(growable: false);
-  }
+  List<GameItem> get _filteredGames => GameSearch.findGames(
+        _searchQuery,
+        category: _selectedCategory,
+      );
 
   void _resetFilters() {
     setState(() {
@@ -78,6 +71,15 @@ class _GamesScreenState extends State<GamesScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Search games by name',
+            icon: const Icon(AppIcons.search),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const GameSearchScreen(),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: _isGridView ? 'Switch to card list' : 'Switch to grid view',
             icon: Icon(_isGridView ? AppIcons.listView : AppIcons.gridView),

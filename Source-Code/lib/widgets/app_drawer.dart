@@ -4,6 +4,7 @@ import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../screens/facts_screen.dart';
+import '../screens/game_search_screen.dart';
 import '../screens/heritage_screen.dart';
 import '../screens/rules_screen.dart';
 import '../screens/score_calculator_screen.dart';
@@ -84,6 +85,19 @@ class AppDrawer extends StatelessWidget {
                   label: 'Explore Games',
                   selected: selectedIndex == 1,
                   onTap: () => navigateToTab(1),
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.search,
+                  label: 'Search Games',
+                  selected: false,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const GameSearchScreen(),
+                      ),
+                    );
+                  },
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.rules,
