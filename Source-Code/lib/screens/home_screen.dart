@@ -17,6 +17,7 @@ import 'facts_screen.dart';
 import 'game_details_screen.dart';
 import 'game_search_screen.dart';
 import 'heritage_screen.dart';
+import 'quiz_screen.dart';
 import 'tamil_nadu_games_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -534,6 +535,64 @@ class _HomeScreenState extends State<HomeScreen> {
                       AppIcons.arrowForward,
                       size: 20,
                       color: colorScheme.primary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // Heritage Quiz Card
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const QuizScreen(),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: colorScheme.secondaryContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        AppIcons.quiz,
+                        size: 24,
+                        color: colorScheme.onSecondaryContainer,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: .start,
+                        children: [
+                          Text(
+                            'Games Quiz',
+                            style: textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Test your knowledge with 10 multiple-choice heritage questions.',
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      AppIcons.arrowForward,
+                      size: 20,
+                      color: colorScheme.secondary,
                     ),
                   ],
                 ),

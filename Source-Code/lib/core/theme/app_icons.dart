@@ -85,4 +85,6 @@ abstract final class AppIcons {
   static const IconData indoor = Icons.home_work_rounded;
   static const IconData outdoor = Icons.park_rounded;
   static const IconData filter = Icons.filter_list_rounded;
+  static const IconData quiz = Icons.quiz_rounded;
+  static const IconData wrong = Icons.cancel_rounded;
 }

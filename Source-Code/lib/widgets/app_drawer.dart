@@ -7,6 +7,7 @@ import '../screens/facts_screen.dart';
 import '../screens/favourites_screen.dart';
 import '../screens/game_search_screen.dart';
 import '../screens/heritage_screen.dart';
+import '../screens/quiz_screen.dart';
 import '../screens/rules_screen.dart';
 import '../screens/score_calculator_screen.dart';
 import '../screens/tamil_nadu_games_screen.dart';
@@ -180,6 +181,19 @@ class AppDrawer extends StatelessWidget {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => const FactsScreen(),
+                      ),
+                    );
+                  },
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.quiz,
+                  label: 'Games Quiz',
+                  selected: false,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const QuizScreen(),
                       ),
                     );
                   },

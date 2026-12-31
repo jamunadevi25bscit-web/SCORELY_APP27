@@ -8,6 +8,7 @@ import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/core/utils/game_search.dart';
+import 'package:scorely/data/quiz_data.dart';
 import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/screens/facts_screen.dart';
 import 'package:scorely/screens/favourites_screen.dart';
@@ -15,6 +16,7 @@ import 'package:scorely/screens/game_details_screen.dart';
 import 'package:scorely/screens/game_search_screen.dart';
 import 'package:scorely/screens/heritage_screen.dart';
 import 'package:scorely/screens/how_to_play_screen.dart';
+import 'package:scorely/screens/quiz_screen.dart';
 import 'package:scorely/screens/rules_screen.dart';
 import 'package:scorely/screens/score_calculator_screen.dart';
 import 'package:scorely/screens/tamil_nadu_games_screen.dart';
@@ -593,6 +595,79 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('No favourites yet'), findsOneWidget);
     expect(prefs.getStringList(AppConstants.favouriteGamesKey), isEmpty);
+  });
+
+  test('QuizData has 10 multiple-choice questions with 4 valid options each', () {
+    expect(QuizData.questions.length, 10);
+    for (final q in QuizData.questions) {
+      expect(q.options.length, 4);
+      expect(q.correctIndex, inInclusiveRange(0, 3));
+      expect(q.explanation.trim(), isNotEmpty);
+    }
+  });
+
+  testWidgets('QuizScreen answers questions, shows feedback, and completes quiz',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    // Open Games Quiz from HomeScreen
+    final quizCard = find.text('Games Quiz');
+    await tester.scrollUntilVisible(
+      quizCard,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(quizCard);
+    await tester.pumpAndSettle();
+    await tester.tap(quizCard);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(QuizScreen), findsOneWidget);
+    expect(find.text('Question 1 of 10'), findsOneWidget);
+    expect(find.text('Score: 0'), findsOneWidget);
+
+    // Answer all 10 questions correctly
+    for (var i = 0; i < QuizData.questions.length; i++) {
+      final q = QuizData.questions[i];
+      final correctOption = find.text(q.options[q.correctIndex]);
+      await tester.ensureVisible(correctOption);
+      await tester.pumpAndSettle();
+      await tester.tap(correctOption);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Correct!'), findsOneWidget);
+      final isLast = i + 1 == QuizData.questions.length;
+      final buttonText = isLast ? 'See Results' : 'Next Question';
+      final nextButton = find.widgetWithText(FilledButton, buttonText);
+      await tester.scrollUntilVisible(
+        nextButton,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(nextButton);
+      await tester.pumpAndSettle();
+      await tester.tap(nextButton);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('Heritage Master!'), findsOneWidget);
+    expect(find.text('10 / 10'), findsOneWidget);
+    expect(find.text('Answer Review'), findsOneWidget);
+
+    // Restart quiz
+    await tester.tap(find.widgetWithText(FilledButton, 'Play Again'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 10'), findsOneWidget);
+    expect(find.text('Score: 0'), findsOneWidget);
   });
 
   testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',
