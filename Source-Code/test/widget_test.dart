@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:scorely/app.dart';
+import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/services/preferences_service.dart';
@@ -30,12 +31,39 @@ void main() {
     expect(AppTheme.dark.useMaterial3, isTrue);
   });
 
-  testWidgets('ScorelyApp renders shell, palette, and switches tabs', (tester) async {
+  testWidgets('SplashScreen displays logo, name, tagline and navigates to shell',
+      (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final preferencesService = PreferencesService(prefs);
 
     await tester.pumpWidget(ScorelyApp(preferencesService: preferencesService));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(ScorelyLogo), findsOneWidget);
+    expect(find.text(AppConstants.appName), findsOneWidget);
+    expect(find.text(AppConstants.appTagline), findsOneWidget);
+    expect(find.text('Traditional Indian Games'), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 2200));
+    await tester.pump(const Duration(milliseconds: 600));
+
+    expect(find.text('Welcome to SCORELY'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('ScorelyApp renders shell, palette, and switches tabs',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
 
     expect(find.text('Welcome to SCORELY'), findsOneWidget);
     expect(find.byType(ScorelyLogo), findsWidgets);

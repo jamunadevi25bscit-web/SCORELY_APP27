@@ -9,15 +9,18 @@ import 'screens/analytics_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/scores_screen.dart';
 import 'screens/settings_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/preferences_service.dart';
 
 class ScorelyApp extends StatelessWidget {
   const ScorelyApp({
     super.key,
     this.preferencesService,
+    this.showSplash = true,
   });
 
   final PreferencesService? preferencesService;
+  final bool showSplash;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +34,9 @@ class ScorelyApp extends StatelessWidget {
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: appState.themeMode,
-            home: const _AppShell(),
+            home: showSplash
+                ? const SplashScreen(nextScreen: AppShell())
+                : const AppShell(),
           );
         },
       ),
@@ -39,8 +44,8 @@ class ScorelyApp extends StatelessWidget {
   }
 }
 
-class _AppShell extends StatelessWidget {
-  const _AppShell();
+class AppShell extends StatelessWidget {
+  const AppShell({super.key});
 
   static const List<Widget> _screens = [
     HomeScreen(),

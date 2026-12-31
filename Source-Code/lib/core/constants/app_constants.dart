@@ -1,5 +1,6 @@
 abstract final class AppConstants {
   static const String appName = 'SCORELY';
+  static const String appTagline = 'Discover.Play.Preserve';
   static const String appVersion = '1.0.0';
   static const String databaseName = 'scorely.db';
   static const int databaseVersion = 1;
