@@ -13,6 +13,8 @@ abstract final class AppIcons {
   static const IconData analyticsSelected = Icons.insights_rounded;
   static const IconData settings = Icons.settings_outlined;
   static const IconData settingsSelected = Icons.settings_rounded;
+  static const IconData profile = Icons.person_outline_rounded;
+  static const IconData profileSelected = Icons.person_rounded;
 
   // Appearance
   static const IconData themeSystem = Icons.brightness_auto_rounded;

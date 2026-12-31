@@ -5,11 +5,11 @@ import 'core/constants/app_constants.dart';
 import 'core/theme/app_icons.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/app_state_provider.dart';
-import 'screens/analytics_screen.dart';
+import 'screens/favourites_screen.dart';
 import 'screens/games_screen.dart';
 import 'screens/home_screen.dart';
-import 'screens/scores_screen.dart';
-import 'screens/settings_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/quiz_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/preferences_service.dart';
 
@@ -51,9 +51,9 @@ class AppShell extends StatelessWidget {
   static const List<Widget> _screens = [
     HomeScreen(),
     GamesScreen(),
-    ScoresScreen(),
-    AnalyticsScreen(),
-    SettingsScreen(),
+    FavouritesScreen(),
+    QuizScreen(),
+    ProfileScreen(),
   ];
 
   @override
@@ -80,19 +80,19 @@ class AppShell extends StatelessWidget {
             label: 'Games',
           ),
           NavigationDestination(
-            icon: Icon(AppIcons.scores),
-            selectedIcon: Icon(AppIcons.scoresSelected),
-            label: 'Scores',
+            icon: Icon(AppIcons.heartOutline),
+            selectedIcon: Icon(AppIcons.heart),
+            label: 'Favourites',
           ),
           NavigationDestination(
-            icon: Icon(AppIcons.analytics),
-            selectedIcon: Icon(AppIcons.analyticsSelected),
-            label: 'Analytics',
+            icon: Icon(AppIcons.quiz),
+            selectedIcon: Icon(AppIcons.quiz),
+            label: 'Quiz',
           ),
           NavigationDestination(
-            icon: Icon(AppIcons.settings),
-            selectedIcon: Icon(AppIcons.settingsSelected),
-            label: 'Settings',
+            icon: Icon(AppIcons.profile),
+            selectedIcon: Icon(AppIcons.profileSelected),
+            label: 'Profile',
           ),
         ],
       ),

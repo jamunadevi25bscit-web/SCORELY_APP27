@@ -3,17 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
+import '../screens/analytics_screen.dart';
 import '../screens/facts_screen.dart';
-import '../screens/favourites_screen.dart';
-import '../screens/game_search_screen.dart';
 import '../screens/heritage_screen.dart';
-import '../screens/quiz_screen.dart';
 import '../screens/rules_screen.dart';
 import '../screens/score_calculator_screen.dart';
+import '../screens/scores_screen.dart';
+import '../screens/settings_screen.dart';
 import '../screens/tamil_nadu_games_screen.dart';
 import 'scorely_logo.dart';
 
-/// Slide-out navigation menu synchronized with the bottom NavigationBar.
+/// Slide-out navigation menu synchronized with the 5-tab bottom NavigationBar
+/// (Home, Games, Favourites, Quiz, Profile).
 class AppDrawer extends StatelessWidget {
   const AppDrawer({
     super.key,
@@ -32,6 +33,13 @@ class AppDrawer extends StatelessWidget {
     void navigateToTab(int index) {
       Navigator.of(context).pop();
       onSelectTab(index);
+    }
+
+    void pushScreen(Widget screen) {
+      Navigator.of(context).pop();
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => screen),
+      );
     }
 
     return Drawer(
@@ -89,130 +97,78 @@ class AppDrawer extends StatelessWidget {
                   onTap: () => navigateToTab(1),
                 ),
                 _DrawerNavTile(
-                  icon: AppIcons.search,
-                  label: 'Search Games',
-                  selected: false,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const GameSearchScreen(),
-                      ),
-                    );
-                  },
-                ),
-                _DrawerNavTile(
                   icon: AppIcons.heart,
                   label: 'Favourite Games',
-                  selected: false,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const FavouritesScreen(),
-                      ),
-                    );
-                  },
+                  selected: selectedIndex == 2,
+                  onTap: () => navigateToTab(2),
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.quiz,
+                  label: 'Games Quiz',
+                  selected: selectedIndex == 3,
+                  onTap: () => navigateToTab(3),
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.profileSelected,
+                  label: 'Profile',
+                  selected: selectedIndex == 4,
+                  onTap: () => navigateToTab(4),
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 6),
+                  child: Divider(),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.rules,
                   label: 'Rules & Regulations',
                   selected: false,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const RulesScreen(),
-                      ),
-                    );
-                  },
+                  onTap: () => pushScreen(const RulesScreen()),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.scoresSelected,
-                  label: 'Scores',
-                  selected: selectedIndex == 2,
-                  onTap: () => navigateToTab(2),
+                  label: 'Scoring Guide',
+                  selected: false,
+                  onTap: () => pushScreen(const ScoresScreen()),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.calculate,
                   label: 'Score Calculator',
                   selected: false,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ScoreCalculatorScreen(),
-                      ),
-                    );
-                  },
+                  onTap: () => pushScreen(const ScoreCalculatorScreen()),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.heritage,
                   label: 'Cultural Heritage',
                   selected: false,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const HeritageScreen(),
-                      ),
-                    );
-                  },
+                  onTap: () => pushScreen(const HeritageScreen()),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.location,
                   label: 'Tamil Nadu Games',
                   selected: false,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const TamilNaduGamesScreen(),
-                      ),
-                    );
-                  },
+                  onTap: () => pushScreen(const TamilNaduGamesScreen()),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.lightbulb,
                   label: 'Interesting Facts',
                   selected: false,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const FactsScreen(),
-                      ),
-                    );
-                  },
-                ),
-                _DrawerNavTile(
-                  icon: AppIcons.quiz,
-                  label: 'Games Quiz',
-                  selected: false,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const QuizScreen(),
-                      ),
-                    );
-                  },
+                  onTap: () => pushScreen(const FactsScreen()),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.analyticsSelected,
                   label: 'Analytics',
-                  selected: selectedIndex == 3,
-                  onTap: () => navigateToTab(3),
+                  selected: false,
+                  onTap: () => pushScreen(const AnalyticsScreen()),
                 ),
                 const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8),
+                  padding: EdgeInsets.symmetric(vertical: 6),
                   child: Divider(),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.settingsSelected,
                   label: 'Settings',
-                  selected: selectedIndex == 4,
-                  onTap: () => navigateToTab(4),
+                  selected: false,
+                  onTap: () => pushScreen(const SettingsScreen()),
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.info,
@@ -237,7 +193,7 @@ class AppDrawer extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(14),
             child: Text(
               'Version ${AppConstants.appVersion} · Offline Ready',
               style: textTheme.labelSmall?.copyWith(

@@ -1,12 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../data/seed_games.dart';
 import '../models/game_item.dart';
-import '../providers/app_state_provider.dart';
 import '../widgets/game_artwork.dart';
+import 'scores_screen.dart';
 
 /// Interactive step-by-step guide explaining how to play each traditional game.
 class HowToPlayScreen extends StatefulWidget {
@@ -291,10 +289,11 @@ class _HowToPlayScreenState extends State<HowToPlayScreen> {
             width: double.infinity,
             child: FilledButton.icon(
               onPressed: () {
-                Navigator.of(context).popUntil((route) => route.isFirst);
-                context
-                    .read<AppStateProvider>()
-                    .openScoringForGame(_activeGame.id);
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ScoresScreen(initialGameId: _activeGame.id),
+                  ),
+                );
               },
               icon: const Icon(AppIcons.scoresSelected),
               label: Text('View ${_activeGame.name} Scoring'),

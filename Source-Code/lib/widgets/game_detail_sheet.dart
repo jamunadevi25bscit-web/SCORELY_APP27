@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../models/game_item.dart';
-import '../providers/app_state_provider.dart';
+import '../screens/scores_screen.dart';
 import 'game_artwork.dart';
 
 /// Shared bottom sheet displaying a traditional Indian game preview.
@@ -98,7 +96,11 @@ void showGameDetailSheet(BuildContext context, GameItem game) {
                 child: FilledButton.icon(
                   onPressed: () {
                     Navigator.of(sheetContext).pop();
-                    context.read<AppStateProvider>().setSelectedIndex(2);
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ScoresScreen(initialGameId: game.id),
+                      ),
+                    );
                   },
                   icon: const Icon(AppIcons.scoresSelected),
                   label: Text('Track ${game.name} Scores'),

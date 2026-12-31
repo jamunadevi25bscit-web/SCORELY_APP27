@@ -8,6 +8,7 @@ import '../providers/app_state_provider.dart';
 import '../widgets/game_artwork.dart';
 import 'how_to_play_screen.dart';
 import 'rules_screen.dart';
+import 'scores_screen.dart';
 
 /// Full-page detail view showcasing a traditional Indian game's introduction,
 /// origin, history, number of players, and required materials.
@@ -343,10 +344,11 @@ class GameDetailsScreen extends StatelessWidget {
                   width: double.infinity,
                   child: FilledButton.icon(
                     onPressed: () {
-                      Navigator.of(context).popUntil((route) => route.isFirst);
-                      context
-                          .read<AppStateProvider>()
-                          .openScoringForGame(game.id);
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ScoresScreen(initialGameId: game.id),
+                        ),
+                      );
                     },
                     icon: const Icon(AppIcons.scoresSelected),
                     label: Text('${game.name} Scoring Guide'),

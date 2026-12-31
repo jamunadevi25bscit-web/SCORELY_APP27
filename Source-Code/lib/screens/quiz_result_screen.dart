@@ -11,11 +11,17 @@ class QuizResultScreen extends StatelessWidget {
   const QuizResultScreen({
     super.key,
     required this.result,
+    this.onRestart,
   });
 
   final QuizResult result;
+  final VoidCallback? onRestart;
 
   void _restartQuiz(BuildContext context) {
+    if (onRestart != null) {
+      onRestart!();
+      return;
+    }
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => const QuizScreen(),

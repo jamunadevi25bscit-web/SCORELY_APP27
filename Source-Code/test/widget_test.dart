@@ -203,12 +203,22 @@ void main() {
     // Open Rules & Regulations from the navigation drawer
     await tester.tap(find.byTooltip('Navigation menu'));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.descendant(
-        of: find.byType(Drawer),
-        matching: find.text('Rules & Regulations'),
-      ),
+    final drawerScrollable = find.descendant(
+      of: find.byType(Drawer),
+      matching: find.byType(Scrollable),
     );
+    final rulesItem = find.descendant(
+      of: find.byType(Drawer),
+      matching: find.text('Rules & Regulations'),
+    );
+    await tester.scrollUntilVisible(
+      rulesItem,
+      120,
+      scrollable: drawerScrollable,
+    );
+    await tester.ensureVisible(rulesItem);
+    await tester.pumpAndSettle();
+    await tester.tap(rulesItem);
     await tester.pumpAndSettle();
 
     expect(find.byType(RulesScreen), findsOneWidget);
@@ -783,20 +793,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Silambam'), findsWidgets);
 
-    // Bottom navigation switches tabs & persists dark mode
-    await tester.tap(find.text('Scores'));
-    await tester.pumpAndSettle();
-    expect(find.text('Scoring Guide'), findsOneWidget);
-    expect(find.text('Points & Victory Guide'), findsOneWidget);
-    expect(find.text('Scoring Method'), findsOneWidget);
-    expect(find.text('Winning Condition'), findsOneWidget);
+    // Bottom navigation switches all 5 tabs: Home, Games, Favourites, Quiz, Profile
+    final navBar = find.byType(NavigationBar);
+    expect(navBar, findsOneWidget);
+    for (final label in ['Home', 'Games', 'Favourites', 'Quiz', 'Profile']) {
+      expect(
+        find.descendant(of: navBar, matching: find.text(label)),
+        findsOneWidget,
+      );
+    }
 
-    await tester.tap(find.text('Analytics'));
+    await tester.tap(find.descendant(of: navBar, matching: find.text('Favourites')));
     await tester.pumpAndSettle();
-    expect(find.text('Analytics ready'), findsOneWidget);
+    expect(find.text('Favourite Games'), findsOneWidget);
 
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.descendant(of: navBar, matching: find.text('Quiz')));
     await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 10'), findsOneWidget);
+
+    await tester.tap(find.descendant(of: navBar, matching: find.text('Profile')));
+    await tester.pumpAndSettle();
+    expect(find.text('Heritage Player'), findsOneWidget);
     expect(find.text('Appearance'), findsOneWidget);
 
     await tester.tap(find.text('Dark'));

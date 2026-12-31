@@ -41,11 +41,26 @@ class _QuizScreenState extends State<QuizScreen> {
         questions: QuizData.questions,
         answers: _answers,
       );
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(
-          builder: (_) => QuizResultScreen(result: result),
-        ),
-      );
+      final navigator = Navigator.of(context);
+      if (navigator.canPop()) {
+        navigator.pushReplacement(
+          MaterialPageRoute<void>(
+            builder: (_) => QuizResultScreen(result: result),
+          ),
+        );
+      } else {
+        navigator.push(
+          MaterialPageRoute<void>(
+            builder: (resultContext) => QuizResultScreen(
+              result: result,
+              onRestart: () {
+                Navigator.of(resultContext).pop();
+                _restartQuiz();
+              },
+            ),
+          ),
+        );
+      }
     } else {
       setState(() {
         _currentIndex++;

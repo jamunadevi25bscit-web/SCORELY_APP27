@@ -13,7 +13,12 @@ import 'score_calculator_screen.dart';
 /// Displays scoring methods, point calculations, worked examples, and
 /// winning conditions for all 10 traditional Indian games.
 class ScoresScreen extends StatefulWidget {
-  const ScoresScreen({super.key});
+  const ScoresScreen({
+    super.key,
+    this.initialGameId,
+  });
+
+  final String? initialGameId;
 
   @override
   State<ScoresScreen> createState() => _ScoresScreenState();
@@ -21,10 +26,19 @@ class ScoresScreen extends StatefulWidget {
 
 class _ScoresScreenState extends State<ScoresScreen> {
   final TextEditingController _searchController = TextEditingController();
-  final Set<String> _expandedGameIds = {SeedGames.all.first.id};
+  late final Set<String> _expandedGameIds;
   String _searchQuery = '';
   String _selectedCategory = 'All';
   String? _lastFocusedId;
+
+  @override
+  void initState() {
+    super.initState();
+    _lastFocusedId = widget.initialGameId;
+    _expandedGameIds = {
+      widget.initialGameId ?? SeedGames.all.first.id,
+    };
+  }
 
   @override
   void dispose() {
