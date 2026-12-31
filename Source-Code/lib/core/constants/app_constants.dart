@@ -1,0 +1,9 @@
+abstract final class AppConstants {
+  static const String appName = 'SCORELY';
+  static const String appVersion = '1.0.0';
+  static const String databaseName = 'scorely.db';
+  static const int databaseVersion = 1;
+
+  // SharedPreferences keys
+  static const String themeModeKey = 'scorely_theme_mode';
+}

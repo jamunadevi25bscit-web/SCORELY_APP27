@@ -1,4 +1,4 @@
-package com.example.rainwater_calculator
+package com.scorely.scorely
 
 import io.flutter.embedding.android.FlutterActivity
 
