@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_constants.dart';
+import '../core/theme/app_colors.dart';
+import '../core/theme/app_icons.dart';
+import '../core/theme/app_typography.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -12,31 +15,105 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(AppConstants.appName),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: colorScheme.primary,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                AppIcons.trophy,
+                size: 20,
+                color: colorScheme.onPrimary,
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Text(AppConstants.appName),
+          ],
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [colorScheme.primary, colorScheme.secondary],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(
+              crossAxisAlignment: .start,
+              children: [
+                Text(
+                  'Welcome to ${AppConstants.appName}',
+                  style: textTheme.headlineSmall?.copyWith(
+                    color: AppColors.creamCard,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Material 3 theme configured with orange, green, brown, and cream colors, custom typography, and rounded icons.',
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: AppColors.cream.withValues(alpha: 0.94),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
           Card(
-            color: colorScheme.primaryContainer,
             child: Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: .start,
                 children: [
                   Text(
-                    'Welcome to ${AppConstants.appName}',
-                    style: textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onPrimaryContainer,
-                    ),
+                    'Brand Palette',
+                    style: textTheme.titleMedium,
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Project setup is complete. Core architecture, Material 3 theming, and local storage dependencies are ready.',
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onPrimaryContainer.withValues(alpha: 0.9),
-                    ),
+                  const SizedBox(height: 12),
+                  const Row(
+                    children: [
+                      Expanded(
+                        child: _ColorSwatchTile(
+                          label: 'Orange',
+                          hex: '#D96B1F',
+                          color: AppColors.orange,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: _ColorSwatchTile(
+                          label: 'Green',
+                          hex: '#2E6F40',
+                          color: AppColors.green,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: _ColorSwatchTile(
+                          label: 'Brown',
+                          hex: '#5C3D2E',
+                          color: AppColors.brown,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: _ColorSwatchTile(
+                          label: 'Cream',
+                          hex: '#FAF3E0',
+                          color: AppColors.cream,
+                          bordered: true,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -51,30 +128,43 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Configured Foundations',
-                    style: textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: textTheme.titleMedium,
                   ),
                   const SizedBox(height: 12),
                   const _SetupRow(
-                    icon: Icons.layers_outlined,
+                    icon: AppIcons.palette,
+                    label: 'Material 3 Theme',
+                    value: 'Light & Dark',
+                  ),
+                  const Divider(height: 16),
+                  const _SetupRow(
+                    icon: AppIcons.typography,
+                    label: 'Typography',
+                    value: '${AppTypography.displayFontFamily} / ${AppTypography.bodyFontFamily}',
+                  ),
+                  const Divider(height: 16),
+                  const _SetupRow(
+                    icon: AppIcons.icons,
+                    label: 'Icon System',
+                    value: 'Rounded Material',
+                  ),
+                  const Divider(height: 16),
+                  const _SetupRow(
+                    icon: AppIcons.layers,
                     label: 'State Management',
                     value: 'Provider',
                   ),
+                  const Divider(height: 16),
                   const _SetupRow(
-                    icon: Icons.storage_outlined,
+                    icon: AppIcons.storage,
                     label: 'Local Persistence',
-                    value: 'SQLite & SharedPreferences',
+                    value: 'SQLite & Prefs',
                   ),
+                  const Divider(height: 16),
                   const _SetupRow(
-                    icon: Icons.bar_chart_outlined,
+                    icon: AppIcons.chart,
                     label: 'Charts & Analytics',
                     value: 'fl_chart',
-                  ),
-                  const _SetupRow(
-                    icon: Icons.palette_outlined,
-                    label: 'Design System',
-                    value: 'Material 3 (Light & Dark)',
                   ),
                 ],
               ),
@@ -82,6 +172,44 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ColorSwatchTile extends StatelessWidget {
+  const _ColorSwatchTile({
+    required this.label,
+    required this.hex,
+    required this.color,
+    this.bordered = false,
+  });
+
+  final String label;
+  final String hex;
+  final Color color;
+  final bool bordered;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Column(
+      children: [
+        Container(
+          height: 44,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(12),
+            border: bordered
+                ? Border.all(color: colorScheme.outline)
+                : null,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(label, style: textTheme.labelMedium),
+        Text(hex, style: textTheme.labelSmall),
+      ],
     );
   }
 }
@@ -100,22 +228,27 @@ class _SetupRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: [
-          Icon(icon, size: 20, color: colorScheme.primary),
-          const SizedBox(width: 12),
-          Expanded(child: Text(label)),
-          Text(
-            value,
-            style: TextStyle(
-              color: colorScheme.onSurfaceVariant,
-              fontWeight: FontWeight.w500,
-            ),
+    final textTheme = Theme.of(context).textTheme;
+
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: colorScheme.secondaryContainer,
+            borderRadius: BorderRadius.circular(8),
           ),
-        ],
-      ),
+          child: Icon(icon, size: 18, color: colorScheme.onSecondaryContainer),
+        ),
+        const SizedBox(width: 12),
+        Expanded(child: Text(label, style: textTheme.bodyMedium)),
+        Text(
+          value,
+          style: textTheme.labelMedium?.copyWith(
+            color: colorScheme.tertiary,
+          ),
+        ),
+      ],
     );
   }
 }

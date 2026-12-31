@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/theme/app_icons.dart';
 import '../widgets/empty_state_view.dart';
 
 class ScoresScreen extends StatelessWidget {
@@ -10,7 +11,7 @@ class ScoresScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Scores')),
       body: const EmptyStateView(
-        icon: Icons.scoreboard_outlined,
+        icon: AppIcons.scores,
         title: 'No scores yet',
         message: 'Score tracking features will be added in upcoming phases.',
       ),

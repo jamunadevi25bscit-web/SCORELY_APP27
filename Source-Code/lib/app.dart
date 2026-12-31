@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'core/constants/app_constants.dart';
+import 'core/theme/app_icons.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/app_state_provider.dart';
 import 'screens/analytics_screen.dart';
@@ -62,23 +63,23 @@ class _AppShell extends StatelessWidget {
         onDestinationSelected: appState.setSelectedIndex,
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
+            icon: Icon(AppIcons.home),
+            selectedIcon: Icon(AppIcons.homeSelected),
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.scoreboard_outlined),
-            selectedIcon: Icon(Icons.scoreboard),
+            icon: Icon(AppIcons.scores),
+            selectedIcon: Icon(AppIcons.scoresSelected),
             label: 'Scores',
           ),
           NavigationDestination(
-            icon: Icon(Icons.insights_outlined),
-            selectedIcon: Icon(Icons.insights),
+            icon: Icon(AppIcons.analytics),
+            selectedIcon: Icon(AppIcons.analyticsSelected),
             label: 'Analytics',
           ),
           NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
+            icon: Icon(AppIcons.settings),
+            selectedIcon: Icon(AppIcons.settingsSelected),
             label: 'Settings',
           ),
         ],

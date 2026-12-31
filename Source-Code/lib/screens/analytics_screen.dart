@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/theme/app_icons.dart';
 import '../widgets/empty_state_view.dart';
 
 class AnalyticsScreen extends StatelessWidget {
@@ -10,7 +11,7 @@ class AnalyticsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Analytics')),
       body: const EmptyStateView(
-        icon: Icons.insights_outlined,
+        icon: AppIcons.analytics,
         title: 'Analytics ready',
         message: 'Charts and performance summaries powered by fl_chart will appear here.',
       ),

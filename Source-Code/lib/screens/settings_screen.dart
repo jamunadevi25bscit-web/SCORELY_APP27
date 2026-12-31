@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/constants/app_constants.dart';
+import '../core/theme/app_icons.dart';
 import '../providers/app_state_provider.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -24,26 +25,24 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Appearance',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 12),
                   SegmentedButton<ThemeMode>(
                     segments: const [
                       ButtonSegment(
                         value: ThemeMode.system,
-                        icon: Icon(Icons.brightness_auto_outlined),
+                        icon: Icon(AppIcons.themeSystem),
                         label: Text('System'),
                       ),
                       ButtonSegment(
                         value: ThemeMode.light,
-                        icon: Icon(Icons.light_mode_outlined),
+                        icon: Icon(AppIcons.themeLight),
                         label: Text('Light'),
                       ),
                       ButtonSegment(
                         value: ThemeMode.dark,
-                        icon: Icon(Icons.dark_mode_outlined),
+                        icon: Icon(AppIcons.themeDark),
                         label: Text('Dark'),
                       ),
                     ],
@@ -59,7 +58,7 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 16),
           const Card(
             child: ListTile(
-              leading: Icon(Icons.info_outline),
+              leading: Icon(AppIcons.info),
               title: Text(AppConstants.appName),
               subtitle: Text('Version ${AppConstants.appVersion}'),
             ),
