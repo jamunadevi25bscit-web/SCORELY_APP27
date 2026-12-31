@@ -7,6 +7,7 @@ import '../models/game_item.dart';
 import '../providers/app_state_provider.dart';
 import '../widgets/game_artwork.dart';
 import 'how_to_play_screen.dart';
+import 'rules_screen.dart';
 
 /// Full-page detail view showcasing a traditional Indian game's introduction,
 /// origin, history, number of players, and required materials.
@@ -295,6 +296,24 @@ class GameDetailsScreen extends StatelessWidget {
                     icon: const Icon(AppIcons.howToPlay),
                     label: const Text('How to Play'),
                     style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => RulesScreen(initialGame: game),
+                        ),
+                      );
+                    },
+                    icon: const Icon(AppIcons.rules),
+                    label: const Text('Rules & Regulations'),
+                    style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
                   ),

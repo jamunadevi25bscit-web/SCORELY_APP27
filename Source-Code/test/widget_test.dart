@@ -10,6 +10,7 @@ import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/screens/game_details_screen.dart';
 import 'package:scorely/screens/how_to_play_screen.dart';
+import 'package:scorely/screens/rules_screen.dart';
 import 'package:scorely/services/preferences_service.dart';
 import 'package:scorely/widgets/game_card.dart';
 import 'package:scorely/widgets/scorely_logo.dart';
@@ -58,6 +59,8 @@ void main() {
       expect(game.materials, isNotEmpty);
       expect(game.howToPlaySteps.length, greaterThanOrEqualTo(5));
       expect(game.winningTip.trim(), isNotEmpty);
+      expect(game.rules.length, greaterThanOrEqualTo(5));
+      expect(game.foulsAndPenalties.length, greaterThanOrEqualTo(3));
     }
   });
 
@@ -167,6 +170,49 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('1 / 6 steps'), findsOneWidget);
+  });
+
+  testWidgets('RulesScreen displays rules and regulations for all 10 games',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    // Open Rules & Regulations from the navigation drawer
+    await tester.tap(find.byTooltip('Navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(Drawer),
+        matching: find.text('Rules & Regulations'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(RulesScreen), findsOneWidget);
+    expect(find.text('Fair Play Rulebook'), findsOneWidget);
+    expect(find.text('10'), findsOneWidget);
+    expect(find.text('Core Rules'), findsOneWidget);
+    expect(find.text('Regulations & Fouls'), findsOneWidget);
+
+    // Search filters to a specific game's rules
+    await tester.enterText(find.byType(TextField).first, 'Silambam');
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(Card),
+        matching: find.text('Silambam'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('1'), findsOneWidget);
   });
 
   testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',

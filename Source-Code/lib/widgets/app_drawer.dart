@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
+import '../screens/rules_screen.dart';
 import 'scorely_logo.dart';
 
 /// Slide-out navigation menu synchronized with the bottom NavigationBar.
@@ -79,6 +80,19 @@ class AppDrawer extends StatelessWidget {
                   label: 'Explore Games',
                   selected: selectedIndex == 1,
                   onTap: () => navigateToTab(1),
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.rules,
+                  label: 'Rules & Regulations',
+                  selected: false,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const RulesScreen(),
+                      ),
+                    );
+                  },
                 ),
                 _DrawerNavTile(
                   icon: AppIcons.scoresSelected,

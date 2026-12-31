@@ -34,6 +34,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Count ahead before choosing a starting pit so your final seed drops right before a heavily loaded pit.',
+      rules: [
+        'Each player owns the 7 pits directly in front of them and moves strictly counter-clockwise.',
+        'At the start of a round, every pit holds the same number of seeds (commonly 5 per pit).',
+        'Seeds must be dropped one at a time into consecutive pits without skipping any active pit.',
+        'A capture occurs only when the final seed lands in an empty pit followed by a non-empty pit.',
+        'In multi-round play, players who cannot fill a pit evenly mark it closed ("pasu") for the next round.',
+      ],
+      foulsAndPenalties: [
+        'Skipping a pit or dropping two seeds at once voids the move and must be reset.',
+        'Starting a turn from the opponent’s row is not permitted.',
+        'Handling or rearranging seeds inside your storehouse to hide the count is disallowed.',
+      ],
       accentColor: AppColors.green,
       icon: AppIcons.seedGame,
       imageAsset: 'assets/images/games/pallanguzhi.png',
@@ -69,6 +81,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Use quick footwork fakes near the midline and keep enough breath saved for the sprint back home.',
+      rules: [
+        'Each team fields 7 players on court with up to 5 substitutes; matches run in two 20-minute halves.',
+        'The raider must cross the baulk line (or tag a defender) for a raid to count as valid.',
+        'Only one raid is allowed per team at a time, lasting a maximum of 30 seconds.',
+        'A continuous audible "Kabaddi" chant must start before crossing the midline and continue until returning.',
+        'A "Bonus Point" is awarded when the raider crosses the bonus line while 6 or 7 defenders are on court.',
+      ],
+      foulsAndPenalties: [
+        'Breaking the chant or pausing for breath in rival territory declares the raider out (1 point to defense).',
+        'Stepping outside court boundaries without a struggle eliminates the player immediately.',
+        'Pulling hair, biting, striking, or dangerous neck/clothes grabs result in a foul point and warning.',
+      ],
       accentColor: AppColors.orange,
       icon: AppIcons.outdoorGame,
       imageAsset: 'assets/images/games/kabaddi.png',
@@ -104,6 +128,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Deliver fast, clear "Kho" taps right as a runner crosses the central lane to trap them between two teammates.',
+      rules: [
+        'Teams of 9 play two innings (chasing and running), with each turn lasting 9 minutes.',
+        'Seated chasers must face alternating directions and remain stationary inside their square until tapped.',
+        'An active chaser may change direction only after touching a pole or passing "Kho" to a seated teammate.',
+        'The active chaser cannot cross the central lane between the two poles directly.',
+        'Runners enter in batches of 3; once all 3 are tagged, the next batch enters immediately.',
+      ],
+      foulsAndPenalties: [
+        'Passing "Kho" without physically touching the teammate’s back or failing to say "Kho" loudly is a foul.',
+        'A seated chaser standing up before receiving the tap forfeits that turn.',
+        'Pushing, blocking, or holding a runner instead of using a clean open-hand tag is strictly prohibited.',
+      ],
       accentColor: AppColors.brown,
       icon: AppIcons.outdoorGame,
       isFeatured: true,
@@ -138,6 +174,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Keep your eye on the gilli’s center after the flip and swing smoothly horizontally rather than rushing.',
+      rules: [
+        'Players must use standard-proportion wooden danda (~45–60 cm) and tapered gilli (~10–15 cm).',
+        'Each striker receives up to 3 attempts to flip and strike the gilli clear of the launch circle.',
+        'Distance is measured in whole danda lengths from the launch pit to where the gilli stops.',
+        'A clean mid-air catch by any fielder immediately dismisses the striker with zero points for that turn.',
+        'If the gilli lands inside a designated safe circle, no points are counted.',
+      ],
+      foulsAndPenalties: [
+        'Do not swing the danda when bystanders or fielders are inside the striking safety zone.',
+        'Re-hitting or kicking the gilli after it touches the ground cancels the strike.',
+        'Intentionally obstructing a fielder from making a clean catch results in immediate dismissal.',
+      ],
       accentColor: AppColors.orange,
       icon: AppIcons.fieldGame,
       isFeatured: true,
@@ -172,6 +220,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Assign fast teammates to draw the defenders’ throws while two calm builders restack the stones together.',
+      rules: [
+        'All 7 flat stones must be stacked in descending size inside the central circle before play begins.',
+        'Seekers get 3 throws from behind the foul line to knock the stone pile down.',
+        'If a throw misses all 3 times or is caught on the bounce/air according to local rules, teams switch.',
+        'To win the round, Seekers must restack all 7 stones upright and shout "Lagori!" loudly.',
+        'Defenders may hold the ball to aim but may not run while carrying it — they must pass between teammates.',
+      ],
+      foulsAndPenalties: [
+        'Throws aimed above the shoulders or at the head are invalid and do not count as eliminations.',
+        'Standing inside the stone circle to shield the stack physically is disallowed.',
+        'Defenders kicking the stones away to delay rebuilding concede a warning or automatic round point.',
+      ],
       accentColor: AppColors.green,
       icon: AppIcons.lagori,
       imageAsset: 'assets/images/games/lagori.png',
@@ -208,6 +268,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Take slow measured steps and pause briefly to locate the exact direction before committing to a swing.',
+      rules: [
+        'The clay pot must be securely tied overhead at a fair, reachable height for all participants.',
+        'Every player is properly blindfolded and spun 2–3 times before taking their turn.',
+        'Each participant gets a fixed number of controlled swings (usually 3 strikes).',
+        'A turn ends once the pot is cracked open or the player uses all allotted swings.',
+        'Organizers inspect the arena between turns to clear broken clay shards safely.',
+      ],
+      foulsAndPenalties: [
+        'Peeking beneath the blindfold or touching the pot rope directly with hands disqualifies the turn.',
+        'Swinging wildly outside the marked safety circle stops the attempt immediately.',
+        'Spectators must remain behind the boundary rope at all times to prevent accidental injury.',
+      ],
       accentColor: AppColors.orange,
       icon: AppIcons.uriyadi,
     ),
@@ -240,6 +312,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Enjoy the storytelling on each virtue ladder and vice snake — every turn teaches a playful life lesson.',
+      rules: [
+        'Players roll one die (or cowrie shells) per turn in strict clockwise order.',
+        'Traditional play requires rolling a 1 (or 6 in modern house rules) to place a token onto square 1.',
+        'Tokens follow the zig-zag numbered path across every row from bottom to top.',
+        'Landing on the foot of a ladder automatically promotes the token to the top square; landing on a snake’s head drops it to the tail.',
+        'Victory requires reaching the final Paramapadham square with an exact roll.',
+      ],
+      foulsAndPenalties: [
+        'Moving diagonally or skipping numbered squares violates board progression.',
+        'Refusing to descend after landing on a snake head is not permitted.',
+        'Re-rolling dice without agreement from all players voids the roll.',
+      ],
       accentColor: AppColors.brown,
       icon: AppIcons.paramapadham,
     ),
@@ -273,6 +357,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Park vulnerable tokens on crossed safe squares whenever possible while chasing lone opponents behind you.',
+      rules: [
+        'Roll both rectangular daya dice together; only valid flat-face combinations count.',
+        'A roll of 1 ("tayam") is required to bring a new token onto the board; rolls of 1, 5, 6, and 12 grant a bonus turn.',
+        'A player must capture at least one opponent token before entering the final inner home column.',
+        'Marked crossed squares ("malai") act as safe zones where tokens cannot be captured.',
+        'The first player to move all tokens to the center home square with exact rolls wins.',
+      ],
+      foulsAndPenalties: [
+        'Tossing dice off the mat or "cocked" against tokens requires an immediate fair re-roll.',
+        'Entering the inner winning path before scoring a valid capture is disallowed.',
+        'Moving a token backward or skipping spaces forfeits the extra roll bonus.',
+      ],
       accentColor: AppColors.orange,
       icon: AppIcons.dayakattai,
     ),
@@ -305,6 +401,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Keep every coil snug without overlapping so the top releases straight and spins much longer.',
+      rules: [
+        'All players must launch their top inside the marked flat ground circle.',
+        'Only standard wooden tops with rounded bodies and intact iron tips may be used.',
+        'In duration mode, timers start the instant the top lands and stop when it falls motionless.',
+        'In knockout mode ("Kottu"), players must launch cleanly to push rival tops outside the ring.',
+        'A valid palm lift counts only when the top continues spinning smoothly on the open hand.',
+      ],
+      foulsAndPenalties: [
+        'Launching toward spectators or standing faces is strictly prohibited.',
+        'Using cracked or excessively sharp makeshift tips is disallowed for safety.',
+        'Touching or steadying a spinning top after release ends that player’s attempt.',
+      ],
       accentColor: AppColors.green,
       icon: AppIcons.bambaram,
     ),
@@ -338,6 +446,18 @@ abstract final class SeedGames {
       ],
       winningTip:
           'Start slowly focusing on smooth wrist circles and grounded footwork — speed naturally follows control.',
+      rules: [
+        'Both practitioners begin and end every form or bout with the traditional respectful salute (vanakkam).',
+        'Staff length must match the practitioner’s height (typically up to forehead level) and remain smooth and splinter-free.',
+        'In competitive touch-sparring, points are awarded for controlled legal taps to approved torso, arm, or leg zones.',
+        'Bouts consist of timed rounds overseen by a qualified referee with clear start/stop commands.',
+        'Protective gloves/headgear are recommended during live sparring sessions.',
+      ],
+      foulsAndPenalties: [
+        'Uncontrolled strikes to the face, throat, groin, or spine cause immediate deduction or disqualification.',
+        'Dropping the staff recklessly or continuing after the referee calls halt results in a penalty.',
+        'Unsportsmanlike conduct or ignoring safety instructions ends the match immediately.',
+      ],
       accentColor: AppColors.brown,
       icon: AppIcons.silambam,
       imageAsset: 'assets/images/games/silambam.png',

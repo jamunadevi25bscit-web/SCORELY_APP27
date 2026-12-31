@@ -63,4 +63,9 @@ abstract final class AppIcons {
   static const IconData howToPlay = Icons.play_lesson_rounded;
   static const IconData lightbulb = Icons.lightbulb_outline_rounded;
   static const IconData refresh = Icons.refresh_rounded;
+  static const IconData rules = Icons.gavel_rounded;
+  static const IconData fairPlay = Icons.verified_user_outlined;
+  static const IconData warning = Icons.error_outline_rounded;
+  static const IconData expandAll = Icons.unfold_more_rounded;
+  static const IconData collapseAll = Icons.unfold_less_rounded;
 }
