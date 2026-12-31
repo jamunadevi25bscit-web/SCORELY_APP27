@@ -5,7 +5,7 @@ import '../data/seed_games.dart';
 import '../models/game_item.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/game_card.dart';
-import '../widgets/game_detail_sheet.dart';
+import 'game_details_screen.dart';
 
 /// Displays SCORELY's catalog of 10 traditional Indian games with rich cards.
 class GamesScreen extends StatefulWidget {
@@ -158,7 +158,11 @@ class _GamesScreenState extends State<GamesScreen> {
                             game: game,
                             index: index + 1,
                             compact: true,
-                            onExplore: () => showGameDetailSheet(context, game),
+                            onExplore: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => GameDetailsScreen(game: game),
+                              ),
+                            ),
                           );
                         },
                       )
@@ -172,7 +176,11 @@ class _GamesScreenState extends State<GamesScreen> {
                           return GameCard(
                             game: game,
                             index: index + 1,
-                            onExplore: () => showGameDetailSheet(context, game),
+                            onExplore: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => GameDetailsScreen(game: game),
+                              ),
+                            ),
                           );
                         },
                       ),

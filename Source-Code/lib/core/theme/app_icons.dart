@@ -56,4 +56,8 @@ abstract final class AppIcons {
   static const IconData dayakattai = Icons.casino_rounded;
   static const IconData bambaram = Icons.motion_photos_on_rounded;
   static const IconData silambam = Icons.sports_martial_arts_rounded;
+  static const IconData history = Icons.history_edu_rounded;
+  static const IconData materials = Icons.inventory_2_rounded;
+  static const IconData origin = Icons.public_rounded;
+  static const IconData intro = Icons.menu_book_rounded;
 }

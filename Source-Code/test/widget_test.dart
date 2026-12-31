@@ -8,6 +8,7 @@ import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/data/seed_games.dart';
+import 'package:scorely/screens/game_details_screen.dart';
 import 'package:scorely/services/preferences_service.dart';
 import 'package:scorely/widgets/game_card.dart';
 import 'package:scorely/widgets/scorely_logo.dart';
@@ -33,7 +34,7 @@ void main() {
     expect(AppTheme.dark.useMaterial3, isTrue);
   });
 
-  test('SeedGames contains the 10 required traditional Indian games', () {
+  test('SeedGames contains all 10 games with complete detail metadata', () {
     final names = SeedGames.all.map((g) => g.name).toList();
     expect(names, [
       'Pallanguzhi',
@@ -47,6 +48,14 @@ void main() {
       'Bambaram',
       'Silambam',
     ]);
+
+    for (final game in SeedGames.all) {
+      expect(game.description.trim(), isNotEmpty);
+      expect(game.origin.trim(), isNotEmpty);
+      expect(game.history.trim(), isNotEmpty);
+      expect(game.players.trim(), isNotEmpty);
+      expect(game.materials, isNotEmpty);
+    }
   });
 
   testWidgets('SplashScreen displays logo, name, tagline and navigates to shell',
@@ -67,6 +76,45 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(find.text('Namaste, Player!'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('GameDetailsScreen displays intro, origin, history, players, materials',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    // Open Pallanguzhi details from Featured Games Explore button
+    final exploreButton = find.widgetWithText(FilledButton, 'Explore').first;
+    await tester.ensureVisible(exploreButton);
+    await tester.pumpAndSettle();
+    await tester.tap(exploreButton);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GameDetailsScreen), findsOneWidget);
+    expect(find.text('Introduction'), findsOneWidget);
+    expect(find.text('Origin'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Required Materials'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('History'), findsOneWidget);
+    expect(find.text('Number of Players'), findsOneWidget);
+    expect(find.text('Required Materials'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GameDetailsScreen), findsNothing);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 

@@ -10,8 +10,8 @@ import '../providers/app_state_provider.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/featured_game_card.dart';
-import '../widgets/game_detail_sheet.dart';
 import '../widgets/scorely_logo.dart';
+import 'game_details_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -271,7 +271,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   final game = games[index];
                   return FeaturedGameCard(
                     game: game,
-                    onTap: () => showGameDetailSheet(context, game),
+                    onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => GameDetailsScreen(game: game),
+                        ),
+                      ),
                   );
                 },
               ),
@@ -302,7 +306,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         size: 18,
                         color: colorScheme.onSurfaceVariant,
                       ),
-                      onTap: () => showGameDetailSheet(context, game),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => GameDetailsScreen(game: game),
+                        ),
+                      ),
                     ),
                   ),
                 );
