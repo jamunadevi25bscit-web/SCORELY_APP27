@@ -14,6 +14,7 @@ class GameItem {
     required this.description,
     required this.accentColor,
     required this.icon,
+    this.imageAsset,
     this.isFeatured = false,
   });
 
@@ -28,5 +29,6 @@ class GameItem {
   final String description;
   final Color accentColor;
   final IconData icon;
+  final String? imageAsset;
   final bool isFeatured;
 }

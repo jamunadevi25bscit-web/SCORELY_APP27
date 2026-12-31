@@ -9,6 +9,7 @@ import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/services/preferences_service.dart';
+import 'package:scorely/widgets/game_card.dart';
 import 'package:scorely/widgets/scorely_logo.dart';
 
 void main() {
@@ -82,11 +83,13 @@ void main() {
       ),
     );
 
-    // Home welcome banner, logo, featured games
+    // Home welcome banner, logo, featured game cards with Explore buttons
     expect(find.text('Namaste, Player!'), findsOneWidget);
     expect(find.byType(ScorelyLogo), findsWidgets);
     expect(find.text('Featured Games'), findsOneWidget);
     expect(find.text('Pallanguzhi'), findsOneWidget);
+    expect(find.byType(GameCard), findsWidgets);
+    expect(find.widgetWithText(FilledButton, 'Explore'), findsWidgets);
 
     // Search filters games on Home
     await tester.enterText(find.byType(TextField).first, 'Silambam');
@@ -107,12 +110,12 @@ void main() {
     await tester.tap(drawerExplore);
     await tester.pumpAndSettle();
 
-    // GamesScreen displays all 10 games header & toggles to list view
+    // GamesScreen displays all 10 games header & toggles to grid view
     expect(find.text('Traditional Games'), findsOneWidget);
     expect(find.text('10'), findsOneWidget);
-    await tester.tap(find.byTooltip('Switch to list view'));
+    await tester.tap(find.byTooltip('Switch to grid view'));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('Switch to grid view'), findsOneWidget);
+    expect(find.byTooltip('Switch to card list'), findsOneWidget);
 
     // Filter GamesScreen by Martial Art -> Silambam
     await tester.tap(find.widgetWithText(ChoiceChip, 'Martial Art').last);

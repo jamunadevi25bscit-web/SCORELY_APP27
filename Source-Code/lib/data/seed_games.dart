@@ -18,6 +18,7 @@ abstract final class SeedGames {
           'A treasured South Indian mancala game played across 14 carved pits with tamarind seeds or cowrie shells, building counting skill, rhythm, and foresight.',
       accentColor: AppColors.green,
       icon: AppIcons.seedGame,
+      imageAsset: 'assets/images/games/pallanguzhi.png',
       isFeatured: true,
     ),
     GameItem(
@@ -33,6 +34,7 @@ abstract final class SeedGames {
           'A high-energy contact team sport where a raider chants "Kabaddi" while crossing into rival territory to tag defenders and return safely.',
       accentColor: AppColors.orange,
       icon: AppIcons.outdoorGame,
+      imageAsset: 'assets/images/games/kabaddi.png',
       isFeatured: true,
     ),
     GameItem(
@@ -78,6 +80,7 @@ abstract final class SeedGames {
           'Also known as Pithoo or Seven Stones, one team knocks down a stack of seven flat stones and races to rebuild it while dodging the rival team’s ball.',
       accentColor: AppColors.green,
       icon: AppIcons.lagori,
+      imageAsset: 'assets/images/games/lagori.png',
       isFeatured: true,
     ),
     GameItem(
@@ -149,6 +152,7 @@ abstract final class SeedGames {
           'One of the oldest living weapon-based martial arts of India, pairing fluid spinning bamboo-staff patterns with balanced footwork, stamina, and focus.',
       accentColor: AppColors.brown,
       icon: AppIcons.silambam,
+      imageAsset: 'assets/images/games/silambam.png',
     ),
   ];
 

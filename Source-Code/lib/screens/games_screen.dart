@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../data/seed_games.dart';
 import '../models/game_item.dart';
 import '../widgets/empty_state_view.dart';
+import '../widgets/game_card.dart';
 import '../widgets/game_detail_sheet.dart';
 
-/// Displays SCORELY's catalog of 10 traditional Indian games.
+/// Displays SCORELY's catalog of 10 traditional Indian games with rich cards.
 class GamesScreen extends StatefulWidget {
   const GamesScreen({super.key});
 
@@ -19,7 +19,7 @@ class _GamesScreenState extends State<GamesScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   String _selectedCategory = 'All';
-  bool _isGridView = true;
+  bool _isGridView = false;
 
   @override
   void dispose() {
@@ -79,7 +79,7 @@ class _GamesScreenState extends State<GamesScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: _isGridView ? 'Switch to list view' : 'Switch to grid view',
+            tooltip: _isGridView ? 'Switch to card list' : 'Switch to grid view',
             icon: Icon(_isGridView ? AppIcons.listView : AppIcons.gridView),
             onPressed: () => setState(() => _isGridView = !_isGridView),
           ),
@@ -134,7 +134,8 @@ class _GamesScreenState extends State<GamesScreen> {
                 ? EmptyStateView(
                     icon: AppIcons.search,
                     title: 'No games found',
-                    message: 'Try a different keyword or reset the category filter.',
+                    message:
+                        'Try a different keyword or reset the category filter.',
                     action: OutlinedButton(
                       onPressed: _resetFilters,
                       child: const Text('Reset Filters'),
@@ -148,15 +149,16 @@ class _GamesScreenState extends State<GamesScreen> {
                           crossAxisCount: 2,
                           crossAxisSpacing: 12,
                           mainAxisSpacing: 12,
-                          childAspectRatio: 0.90,
+                          childAspectRatio: 0.66,
                         ),
                         itemCount: games.length,
                         itemBuilder: (context, index) {
                           final game = games[index];
-                          return _GameGridCard(
+                          return GameCard(
                             game: game,
                             index: index + 1,
-                            onTap: () => showGameDetailSheet(context, game),
+                            compact: true,
+                            onExplore: () => showGameDetailSheet(context, game),
                           );
                         },
                       )
@@ -164,196 +166,18 @@ class _GamesScreenState extends State<GamesScreen> {
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                         itemCount: games.length,
                         separatorBuilder: (context, index) =>
-                            const SizedBox(height: 10),
+                            const SizedBox(height: 14),
                         itemBuilder: (context, index) {
                           final game = games[index];
-                          return _GameListCard(
+                          return GameCard(
                             game: game,
                             index: index + 1,
-                            onTap: () => showGameDetailSheet(context, game),
+                            onExplore: () => showGameDetailSheet(context, game),
                           );
                         },
                       ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _GameGridCard extends StatelessWidget {
-  const _GameGridCard({
-    required this.game,
-    required this.index,
-    required this.onTap,
-  });
-
-  final GameItem game;
-  final int index;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: .start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: game.accentColor,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(
-                      game.icon,
-                      size: 22,
-                      color: AppColors.creamCard,
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    index.toString().padLeft(2, '0'),
-                    style: textTheme.labelMedium?.copyWith(
-                      color: colorScheme.outline,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Text(
-                game.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                game.tagline,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: colorScheme.secondaryContainer,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-                child: Text(
-                  game.category,
-                  style: textTheme.labelSmall?.copyWith(
-                    color: colorScheme.onSecondaryContainer,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Row(
-                children: [
-                  Icon(
-                    AppIcons.location,
-                    size: 13,
-                    color: colorScheme.primary,
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: Text(
-                      game.region,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colorScheme.tertiary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _GameListCard extends StatelessWidget {
-  const _GameListCard({
-    required this.game,
-    required this.index,
-    required this.onTap,
-  });
-
-  final GameItem game;
-  final int index;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        leading: Container(
-          width: 46,
-          height: 46,
-          decoration: BoxDecoration(
-            color: game.accentColor,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Icon(game.icon, color: AppColors.creamCard, size: 22),
-        ),
-        title: Row(
-          children: [
-            Expanded(
-              child: Text(
-                game.name,
-                style: textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            Text(
-              index.toString().padLeft(2, '0'),
-              style: textTheme.labelSmall?.copyWith(
-                color: colorScheme.outline,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Text(
-            '${game.region} · ${game.category} · ${game.players}',
-            style: textTheme.bodySmall,
-          ),
-        ),
-        trailing: Icon(
-          AppIcons.arrowForward,
-          size: 18,
-          color: colorScheme.onSurfaceVariant,
-        ),
-        onTap: onTap,
       ),
     );
   }

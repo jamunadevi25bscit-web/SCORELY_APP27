@@ -262,7 +262,7 @@ class _HomeScreenState extends State<HomeScreen> {
             )
           else if (!isFiltering)
             SizedBox(
-              height: 206,
+              height: 274,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: games.length,

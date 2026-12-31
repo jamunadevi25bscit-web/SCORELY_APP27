@@ -5,6 +5,7 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../models/game_item.dart';
 import '../providers/app_state_provider.dart';
+import 'game_artwork.dart';
 
 /// Shared bottom sheet displaying a traditional Indian game preview.
 void showGameDetailSheet(BuildContext context, GameItem game) {
@@ -24,44 +25,50 @@ void showGameDetailSheet(BuildContext context, GameItem game) {
             mainAxisSize: .min,
             crossAxisAlignment: .start,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: game.accentColor,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Icon(
-                      game.icon,
-                      size: 28,
-                      color: AppColors.creamCard,
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: .start,
-                      children: [
-                        Text(
-                          game.name,
-                          style: textTheme.headlineSmall?.copyWith(
+              ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Stack(
+                  children: [
+                    GameArtwork(game: game, height: 180),
+                    Positioned(
+                      top: 12,
+                      left: 12,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: game.accentColor.withValues(alpha: 0.94),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Text(
+                          game.category,
+                          style: textTheme.labelSmall?.copyWith(
+                            color: AppColors.creamCard,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '${game.region} · ${game.category}',
-                          style: textTheme.labelMedium?.copyWith(
-                            color: colorScheme.primary,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: 16),
+              Text(
+                game.name,
+                style: textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                '${game.region} · ${game.tagline}',
+                style: textTheme.labelMedium?.copyWith(
+                  color: colorScheme.primary,
+                ),
+              ),
+              const SizedBox(height: 12),
               Text(game.description, style: textTheme.bodyMedium),
               const SizedBox(height: 16),
               Wrap(
