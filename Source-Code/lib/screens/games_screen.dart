@@ -6,6 +6,7 @@ import '../models/game_item.dart';
 import '../widgets/category_filter_bar.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/game_card.dart';
+import 'favourites_screen.dart';
 import 'game_details_screen.dart';
 import 'game_search_screen.dart';
 
@@ -74,6 +75,15 @@ class _GamesScreenState extends State<GamesScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Favourite games',
+            icon: const Icon(AppIcons.heartOutline),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const FavouritesScreen(),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: 'Search games by name',
             icon: const Icon(AppIcons.search),

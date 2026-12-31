@@ -4,6 +4,7 @@ import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../screens/facts_screen.dart';
+import '../screens/favourites_screen.dart';
 import '../screens/game_search_screen.dart';
 import '../screens/heritage_screen.dart';
 import '../screens/rules_screen.dart';
@@ -95,6 +96,19 @@ class AppDrawer extends StatelessWidget {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => const GameSearchScreen(),
+                      ),
+                    );
+                  },
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.heart,
+                  label: 'Favourite Games',
+                  selected: false,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const FavouritesScreen(),
                       ),
                     );
                   },

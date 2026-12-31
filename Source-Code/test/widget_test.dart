@@ -10,6 +10,7 @@ import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/core/utils/game_search.dart';
 import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/screens/facts_screen.dart';
+import 'package:scorely/screens/favourites_screen.dart';
 import 'package:scorely/screens/game_details_screen.dart';
 import 'package:scorely/screens/game_search_screen.dart';
 import 'package:scorely/screens/heritage_screen.dart';
@@ -546,6 +547,52 @@ void main() {
     await tester.tap(find.byType(Card).first);
     await tester.pumpAndSettle();
     expect(find.byType(GameDetailsScreen), findsOneWidget);
+  });
+
+  testWidgets('Favourite toggle saves to local storage and shows in FavouritesScreen',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    // Navigate to Games tab and tap Pallanguzhi heart
+    await tester.tap(find.text('Games'));
+    await tester.pumpAndSettle();
+    final favTooltip = find.byTooltip('Add Pallanguzhi to favourites');
+    expect(favTooltip, findsOneWidget);
+    await tester.tap(favTooltip);
+    await tester.pumpAndSettle();
+
+    // Persisted in SharedPreferences
+    expect(
+      prefs.getStringList(AppConstants.favouriteGamesKey),
+      ['pallanguzhi'],
+    );
+    expect(
+      find.byTooltip('Remove Pallanguzhi from favourites'),
+      findsOneWidget,
+    );
+
+    // Open FavouritesScreen from AppBar icon and verify game appears
+    await tester.tap(find.byTooltip('Favourite games'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FavouritesScreen), findsOneWidget);
+    expect(find.text('Favourite Games'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Pallanguzhi'), findsOneWidget);
+
+    // Unfavourite inside FavouritesScreen -> shows empty state
+    await tester.tap(find.byTooltip('Remove Pallanguzhi from favourites'));
+    await tester.pumpAndSettle();
+    expect(find.text('No favourites yet'), findsOneWidget);
+    expect(prefs.getStringList(AppConstants.favouriteGamesKey), isEmpty);
   });
 
   testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',

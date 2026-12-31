@@ -23,6 +23,8 @@ class GameDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final appState = context.watch<AppStateProvider>();
+    final isFav = appState.isFavourite(game.id);
 
     return Scaffold(
       body: CustomScrollView(
@@ -47,6 +49,24 @@ class GameDetailsScreen extends StatelessWidget {
                 ),
               ),
             ),
+            actions: [
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: CircleAvatar(
+                  backgroundColor: AppColors.brownDark.withValues(alpha: 0.55),
+                  child: IconButton(
+                    tooltip: isFav
+                        ? 'Remove from favourites'
+                        : 'Add to favourites',
+                    icon: Icon(
+                      isFav ? AppIcons.heart : AppIcons.heartOutline,
+                      color: isFav ? AppColors.orangeBright : AppColors.creamCard,
+                    ),
+                    onPressed: () => appState.toggleFavourite(game.id),
+                  ),
+                ),
+              ),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               background: Stack(
                 fit: StackFit.expand,

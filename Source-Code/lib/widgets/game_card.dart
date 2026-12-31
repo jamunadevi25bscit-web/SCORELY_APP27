@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../models/game_item.dart';
+import '../providers/app_state_provider.dart';
 import 'game_artwork.dart';
 
 /// Attractive reusable game card displaying artwork, name, description,
-/// metadata, and an Explore button.
+/// metadata, favourite heart toggle, and an Explore button.
 class GameCard extends StatelessWidget {
   const GameCard({
     super.key,
@@ -25,6 +27,8 @@ class GameCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final appState = context.watch<AppStateProvider>();
+    final isFav = appState.isFavourite(game.id);
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -35,7 +39,7 @@ class GameCard extends StatelessWidget {
           crossAxisAlignment: .start,
           mainAxisSize: compact ? .max : .min,
           children: [
-            // Image Banner with Category & Optional Index Badge
+            // Image Banner with Category, Environment & Favourite Button
             Stack(
               children: [
                 GameArtwork(
@@ -103,14 +107,41 @@ class GameCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                Positioned(
+                  top: 6,
+                  right: 6,
+                  child: Tooltip(
+                    message: isFav
+                        ? 'Remove ${game.name} from favourites'
+                        : 'Add ${game.name} to favourites',
+                    child: Material(
+                      color: AppColors.creamCard.withValues(alpha: 0.92),
+                      shape: const CircleBorder(),
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () => appState.toggleFavourite(game.id),
+                        child: Padding(
+                          padding: const EdgeInsets.all(7),
+                          child: Icon(
+                            isFav ? AppIcons.heart : AppIcons.heartOutline,
+                            size: 18,
+                            color: isFav
+                                ? AppColors.orange
+                                : AppColors.brownDark,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                 if (index != null)
                   Positioned(
-                    top: 10,
-                    right: 10,
+                    bottom: 8,
+                    left: 10,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
-                        vertical: 4,
+                        vertical: 3,
                       ),
                       decoration: BoxDecoration(
                         color: AppColors.creamCard.withValues(alpha: 0.92),

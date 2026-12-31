@@ -36,3 +36,7 @@ git_push
 [LSHIFT]PROMPT_17_-_[LSHIFT]cato[BACKSPACE]egory__[LSHIFT]Filter[RSHIFT]
 [RSHIFT]
 [LSHIFT]add_filters_for_indoor_[BACKSPACE]_games_,outdoor_games_and_game_categoriesgit_add_.
+git_commit_-m_[LSHIFT]'[LSHIFT]Prompt_16-_[LSHIFT]search_[LSHIFT]Function[LSHIFT]'
+git_push
+[LSHIFT]PROMPT_18_-_[LSHIFT]Favourite_[LSHIFT]Games_[RSHIFT]
+[LSHIFT]add_favourite_buttons_to_game_cars+d[BACKSPACE][BACKSPACE][BACKSPACE]ds_and_sac[BACKSPACE]v_[BACKSPACE]e_favourites_games_[BACKSPACE]_using_local_storage.git_add_.
