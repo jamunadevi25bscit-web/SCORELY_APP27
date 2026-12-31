@@ -11,6 +11,7 @@ import 'package:scorely/core/utils/game_search.dart';
 import 'package:scorely/data/quiz_data.dart';
 import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/models/quiz_result.dart';
+import 'package:scorely/screens/analytics_screen.dart';
 import 'package:scorely/screens/facts_screen.dart';
 import 'package:scorely/screens/favourites_screen.dart';
 import 'package:scorely/screens/game_details_screen.dart';
@@ -878,5 +879,61 @@ void main() {
     );
     expect(find.text('Favourite Games (1)'), findsOneWidget);
     expect(find.text('Pallanguzhi'), findsOneWidget);
+  });
+
+  testWidgets('AnalyticsScreen renders live charts and connects back to tabs',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({
+      AppConstants.favouriteGamesKey: ['pallanguzhi', 'kabaddi'],
+      AppConstants.quizAttemptsKey: 1,
+      AppConstants.quizBestMarksKey: 80,
+      AppConstants.quizLastMarksKey: 80,
+      AppConstants.quizTotalMarksKey: 100,
+      AppConstants.quizBestPercentKey: 80.0,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    final navBar = find.byType(NavigationBar);
+    await tester.tap(find.descendant(of: navBar, matching: find.text('Profile')));
+    await tester.pumpAndSettle();
+
+    final analyticsTile = find.text('Analytics');
+    await tester.scrollUntilVisible(
+      analyticsTile,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(analyticsTile);
+    await tester.pumpAndSettle();
+    await tester.tap(analyticsTile);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AnalyticsScreen), findsOneWidget);
+    expect(find.text('Indoor vs Outdoor Games'), findsOneWidget);
+    expect(find.text('Games by Category'), findsOneWidget);
+    expect(find.text('Indoor (3)'), findsOneWidget);
+    expect(find.text('Outdoor (7)'), findsOneWidget);
+    expect(find.text('80%'), findsOneWidget);
+
+    // Quick action jumps back to Games tab cleanly
+    final browseChip = find.widgetWithText(ActionChip, 'Browse Games');
+    await tester.scrollUntilVisible(
+      browseChip,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(browseChip);
+    await tester.pumpAndSettle();
+    await tester.tap(browseChip);
+    await tester.pumpAndSettle();
+    expect(find.text('Traditional Games'), findsOneWidget);
   });
 }

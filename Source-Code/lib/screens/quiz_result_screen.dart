@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../models/quiz_result.dart';
+import '../providers/app_state_provider.dart';
 import 'quiz_screen.dart';
 
 /// Displays automatically calculated quiz scores, correct answers,
@@ -210,7 +212,10 @@ class QuizResultScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: () {
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                    context.read<AppStateProvider>().setSelectedIndex(0);
+                  },
                   icon: const Icon(AppIcons.home),
                   label: const Text('Back Home'),
                   style: OutlinedButton.styleFrom(

@@ -99,4 +99,12 @@ class AppStateProvider extends ChangeNotifier {
     notifyListeners();
     await _preferencesService?.saveThemeMode(mode);
   }
+
+  Future<void> resetLocalProgress() async {
+    _favouriteGameIds.clear();
+    _quizStats = QuizStatsData.empty;
+    notifyListeners();
+    await _preferencesService?.saveFavouriteGameIds(_favouriteGameIds);
+    await _preferencesService?.saveQuizStats(_quizStats);
+  }
 }
