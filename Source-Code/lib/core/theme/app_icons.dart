@@ -60,4 +60,7 @@ abstract final class AppIcons {
   static const IconData materials = Icons.inventory_2_rounded;
   static const IconData origin = Icons.public_rounded;
   static const IconData intro = Icons.menu_book_rounded;
+  static const IconData howToPlay = Icons.play_lesson_rounded;
+  static const IconData lightbulb = Icons.lightbulb_outline_rounded;
+  static const IconData refresh = Icons.refresh_rounded;
 }

@@ -9,6 +9,7 @@ import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/data/seed_games.dart';
 import 'package:scorely/screens/game_details_screen.dart';
+import 'package:scorely/screens/how_to_play_screen.dart';
 import 'package:scorely/services/preferences_service.dart';
 import 'package:scorely/widgets/game_card.dart';
 import 'package:scorely/widgets/scorely_logo.dart';
@@ -55,6 +56,8 @@ void main() {
       expect(game.history.trim(), isNotEmpty);
       expect(game.players.trim(), isNotEmpty);
       expect(game.materials, isNotEmpty);
+      expect(game.howToPlaySteps.length, greaterThanOrEqualTo(5));
+      expect(game.winningTip.trim(), isNotEmpty);
     }
   });
 
@@ -116,6 +119,54 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(GameDetailsScreen), findsNothing);
     expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('HowToPlayScreen shows step-by-step instructions and tracks progress',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    final exploreButton = find.widgetWithText(FilledButton, 'Explore').first;
+    await tester.ensureVisible(exploreButton);
+    await tester.pumpAndSettle();
+    await tester.tap(exploreButton);
+    await tester.pumpAndSettle();
+
+    final howToPlayButton = find.widgetWithText(ElevatedButton, 'How to Play');
+    await tester.scrollUntilVisible(
+      howToPlayButton,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(howToPlayButton);
+    await tester.pumpAndSettle();
+    await tester.tap(howToPlayButton);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HowToPlayScreen), findsOneWidget);
+    expect(find.text('Step-by-Step Guide'), findsOneWidget);
+    expect(find.text('0 / 6 steps'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Step 1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Step 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Done'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('1 / 6 steps'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('1 / 6 steps'), findsOneWidget);
   });
 
   testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',

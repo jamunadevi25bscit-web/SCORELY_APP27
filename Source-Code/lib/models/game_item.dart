@@ -15,6 +15,8 @@ class GameItem {
     required this.description,
     required this.history,
     required this.materials,
+    required this.howToPlaySteps,
+    required this.winningTip,
     required this.accentColor,
     required this.icon,
     this.imageAsset,
@@ -33,6 +35,8 @@ class GameItem {
   final String description;
   final String history;
   final List<String> materials;
+  final List<String> howToPlaySteps;
+  final String winningTip;
   final Color accentColor;
   final IconData icon;
   final String? imageAsset;
