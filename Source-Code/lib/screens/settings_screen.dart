@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_icons.dart';
 import '../providers/app_state_provider.dart';
+import '../widgets/scorely_logo.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -58,7 +59,7 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 16),
           const Card(
             child: ListTile(
-              leading: Icon(AppIcons.info),
+              leading: ScorelyLogo(size: 40),
               title: Text(AppConstants.appName),
               subtitle: Text('Version ${AppConstants.appVersion}'),
             ),

@@ -6,4 +6,7 @@ abstract final class AppConstants {
 
   // SharedPreferences keys
   static const String themeModeKey = 'scorely_theme_mode';
+
+  // Brand Assets
+  static const String logoAssetPath = 'assets/images/scorely_logo.png';
 }

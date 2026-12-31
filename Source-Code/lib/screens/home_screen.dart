@@ -4,6 +4,7 @@ import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_icons.dart';
 import '../core/theme/app_typography.dart';
+import '../widgets/scorely_logo.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -15,22 +16,11 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
+        title: const Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: colorScheme.primary,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(
-                AppIcons.trophy,
-                size: 20,
-                color: colorScheme.onPrimary,
-              ),
-            ),
-            const SizedBox(width: 10),
-            const Text(AppConstants.appName),
+            ScorelyLogo(size: 36),
+            SizedBox(width: 10),
+            Text(AppConstants.appName),
           ],
         ),
       ),
@@ -47,21 +37,30 @@ class HomeScreen extends StatelessWidget {
               ),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: Column(
-              crossAxisAlignment: .start,
+            child: Row(
+              crossAxisAlignment: .center,
               children: [
-                Text(
-                  'Welcome to ${AppConstants.appName}',
-                  style: textTheme.headlineSmall?.copyWith(
-                    color: AppColors.creamCard,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Material 3 theme configured with orange, green, brown, and cream colors, custom typography, and rounded icons.',
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.cream.withValues(alpha: 0.94),
+                const ScorelyLogo(size: 72),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    children: [
+                      Text(
+                        'Welcome to ${AppConstants.appName}',
+                        style: textTheme.headlineSmall?.copyWith(
+                          color: AppColors.creamCard,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Celebrating traditional Indian games with a warm orange, green, brown, and cream Material 3 experience.',
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: AppColors.cream.withValues(alpha: 0.94),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

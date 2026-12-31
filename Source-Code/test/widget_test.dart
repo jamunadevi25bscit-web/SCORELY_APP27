@@ -7,6 +7,7 @@ import 'package:scorely/app.dart';
 import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/services/preferences_service.dart';
+import 'package:scorely/widgets/scorely_logo.dart';
 
 void main() {
   setUpAll(() {
@@ -37,6 +38,7 @@ void main() {
     await tester.pumpWidget(ScorelyApp(preferencesService: preferencesService));
 
     expect(find.text('Welcome to SCORELY'), findsOneWidget);
+    expect(find.byType(ScorelyLogo), findsWidgets);
     expect(find.text('Brand Palette'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
 
