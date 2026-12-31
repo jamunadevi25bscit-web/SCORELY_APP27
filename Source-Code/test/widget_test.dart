@@ -13,6 +13,7 @@ import 'package:scorely/screens/heritage_screen.dart';
 import 'package:scorely/screens/how_to_play_screen.dart';
 import 'package:scorely/screens/rules_screen.dart';
 import 'package:scorely/screens/score_calculator_screen.dart';
+import 'package:scorely/screens/tamil_nadu_games_screen.dart';
 import 'package:scorely/services/preferences_service.dart';
 import 'package:scorely/widgets/game_card.dart';
 import 'package:scorely/widgets/scorely_logo.dart';
@@ -331,6 +332,43 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Preserve the Tradition'), findsOneWidget);
+  });
+
+  testWidgets('TamilNaduGamesScreen highlights Tamil Nadu games and heritage',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final preferencesService = PreferencesService(prefs);
+
+    await tester.pumpWidget(
+      ScorelyApp(
+        preferencesService: preferencesService,
+        showSplash: false,
+      ),
+    );
+
+    final tnCard = find.text('Tamil Nadu Games');
+    await tester.scrollUntilVisible(
+      tnCard,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(tnCard);
+    await tester.pumpAndSettle();
+    await tester.tap(tnCard);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TamilNaduGamesScreen), findsOneWidget);
+    expect(find.text('Tamil Nadu Heritage Games'), findsOneWidget);
+    expect(find.text('Cultural Background'), findsWidgets);
+    expect(find.text('Featured Tamil Nadu Games'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Also Cherished: Chadugudu (Kabaddi)'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Also Cherished: Chadugudu (Kabaddi)'), findsOneWidget);
   });
 
   testWidgets('HomeScreen, GamesScreen, drawer, and tabs work smoothly',

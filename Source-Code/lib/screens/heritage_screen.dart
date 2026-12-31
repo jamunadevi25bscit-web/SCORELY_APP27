@@ -7,6 +7,7 @@ import '../data/heritage_data.dart';
 import '../data/seed_games.dart';
 import '../models/game_item.dart';
 import 'game_details_screen.dart';
+import 'tamil_nadu_games_screen.dart';
 
 /// Showcases the history, regional legacy, and cultural importance of
 /// traditional Indian games.
@@ -180,11 +181,22 @@ class HeritageScreen extends StatelessWidget {
             children: [
               Icon(AppIcons.origin, size: 22, color: colorScheme.tertiary),
               const SizedBox(width: 8),
-              Text(
-                'Regional Legacy',
-                style: textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
+              Expanded(
+                child: Text(
+                  'Regional Legacy',
+                  style: textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
+              ),
+              TextButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const TamilNaduGamesScreen(),
+                  ),
+                ),
+                icon: const Icon(AppIcons.arrowForward, size: 16),
+                label: const Text('Tamil Nadu'),
               ),
             ],
           ),

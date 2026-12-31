@@ -6,6 +6,7 @@ import '../core/theme/app_icons.dart';
 import '../screens/heritage_screen.dart';
 import '../screens/rules_screen.dart';
 import '../screens/score_calculator_screen.dart';
+import '../screens/tamil_nadu_games_screen.dart';
 import 'scorely_logo.dart';
 
 /// Slide-out navigation menu synchronized with the bottom NavigationBar.
@@ -124,6 +125,19 @@ class AppDrawer extends StatelessWidget {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => const HeritageScreen(),
+                      ),
+                    );
+                  },
+                ),
+                _DrawerNavTile(
+                  icon: AppIcons.location,
+                  label: 'Tamil Nadu Games',
+                  selected: false,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const TamilNaduGamesScreen(),
                       ),
                     );
                   },
